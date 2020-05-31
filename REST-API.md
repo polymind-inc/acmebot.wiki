@@ -14,7 +14,7 @@ POST /api/add-certificate
 
 ```json
 {
-  "Domains": ["contoso.com", "www.contoso.com"]
+  "DnsNames": ["contoso.com", "www.contoso.com"]
 }
 ```
 
@@ -30,8 +30,8 @@ Location: /api/add-certificate/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 {
   "errors": {
-    "Domains": [
-      "The Domains is required."
+    "DnsNames": [
+      "The DnsNames is required."
     ]
   },
   "type": "https://tools.ietf.org/html/rfc7231#section-6.5.1",
