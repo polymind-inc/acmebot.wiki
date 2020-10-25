@@ -12,6 +12,16 @@
 
 ![image](https://user-images.githubusercontent.com/1356444/88080699-5c3bcd00-cbba-11ea-85ee-c882444b557d.png)
 
+## Google Cloud DNS
+
+- `Acmebot:Google:KeyFile64`
+
+- Create a service account for your project with DNS readwrite access.
+  - "https://www.googleapis.com/auth/ndev.clouddns.readwrite"
+- Generate and download a json keyfile.
+- Take keyfile contents and encode them in base64
+- Create a new application setting named Acmebot:Google:KeyFile64 and paste the base64 encoded string into it.
+
 ## GratisDNS
 
 - `Acmebot:GratisDns:Username`
