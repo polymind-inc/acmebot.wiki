@@ -3,6 +3,12 @@
 - `Acmebot:AzureDns:SubscriptionId`
   - Subscription ID include Azure DNS
 
+### Add access control (IAM) to Azure DNS
+
+Open the `Access Control (IAM)` of the target DNS zone or resource group containing the DNS zone, and assign the role of `DNS Zone Contributor` to the deployed application.
+
+![temp](https://user-images.githubusercontent.com/1356444/64354572-a9628f00-d03a-11e9-93c9-0c12992ca9bf.png)
+
 ## Cloudflare
 
 - `Acmebot:Cloudflare:ApiToken`
