@@ -1,3 +1,12 @@
+## Supported DNS Providers
+
+- [Azure DNS](#azure-dns)
+- [Cloudflare](#cloudflare)
+- [DNS Made Easy](#dns-made-easy)
+- [Google Cloud DNS](#google-cloud-dns)
+- [GratisDNS](#gratisdns)
+- [TransIP DNS](#transip-dns)
+
 ## Azure DNS
 
 - `Acmebot:AzureDns:SubscriptionId`
@@ -18,6 +27,12 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 
 ![image](https://user-images.githubusercontent.com/1356444/88080699-5c3bcd00-cbba-11ea-85ee-c882444b557d.png)
 
+## DNS Made Easy
+
+- `Acmebot:DnsMadeEasy:ApiKey`
+- `Acmebot:DnsMadeEasy:SecretKey`
+  - DNS Made Easy API credentials
+
 ## Google Cloud DNS
 
 - `Acmebot:Google:KeyFile64`
@@ -33,3 +48,10 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 - `Acmebot:GratisDns:Username`
 - `Acmebot:GratisDns:Password`
   - GratisDNS admin credentials
+
+## TransIP DNS
+
+- `Acmebot:TransIp:CustomerName`
+  - this is the customer name / username of your TransIp account
+- `Acmebot:TransIp:PrivateKeyName`
+  - this is the name of the private key in the Azure Key Vault
