@@ -37,11 +37,12 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 
 - `Acmebot:Google:KeyFile64`
 
-- Create a service account for your project with DNS readwrite access.
-  - "https://www.googleapis.com/auth/ndev.clouddns.readwrite"
-- Generate and download a json keyfile.
-- Take keyfile contents and encode them in base64
-- Create a new application setting named Acmebot:Google:KeyFile64 and paste the base64 encoded string into it.
+### Generate key file
+
+1. Create a service account for your project with DNS readwrite access. (https://www.googleapis.com/auth/ndev.clouddns.readwrite)
+2. Generate and download a json keyfile.
+3. Take keyfile contents and encode them in base64
+4. Create a new application setting named `Acmebot:Google:KeyFile64` and paste the base64 encoded string into it.
 
 ## GratisDNS
 
