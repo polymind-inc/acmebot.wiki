@@ -35,7 +35,7 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 
 ## Google Cloud DNS
 
-- `Acmebot:Google:KeyFile64`
+- `Acmebot:GoogleDns:KeyFile64`
 
 ### Generate key file
 
