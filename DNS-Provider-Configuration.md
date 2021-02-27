@@ -1,11 +1,21 @@
 ## Supported DNS Providers
 
+- [Amazon Route 53](#amazon-route-53)
 - [Azure DNS](#azure-dns)
 - [Cloudflare](#cloudflare)
 - [DNS Made Easy](#dns-made-easy)
 - [Google Cloud DNS](#google-cloud-dns)
 - [GratisDNS](#gratisdns)
 - [TransIP DNS](#transip-dns)
+
+## Amazon Route 53
+
+- `Acmebot:Route53:AccessKey`
+  - IAM access key
+- `Acmebot:Route53:SecretKey`
+  - IAM secret key
+- `Acmebot:Route53:Region`
+  - Default AWS region
 
 ## Azure DNS
 
