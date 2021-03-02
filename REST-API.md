@@ -7,7 +7,7 @@ If you only want to use the API externally, disable App Service Authentication a
 ### Request
 
 ```
-POST /api/add-certificate
+POST /api/certificate
 ```
 
 #### Payload
@@ -21,8 +21,8 @@ POST /api/add-certificate
 ### Response
 
 ```
-201 Accepted
-Location: /api/add-certificate/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+202 Accepted
+Location: /api/certificate/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 ```
