@@ -44,3 +44,26 @@ Location: /api/certificate/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 401 Unauthorized
 ```
+
+## Add Certificate polling
+
+### Request
+
+```
+GET /api/certificate/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+### Response
+
+```
+200 OK
+```
+
+```
+202 Accepted
+Location: /api/certificate/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+```
+500 Internal Server Error
+```
