@@ -4,6 +4,7 @@
 - [Azure DNS](#azure-dns)
 - [Cloudflare](#cloudflare)
 - [DNS Made Easy](#dns-made-easy)
+- [GoDaddy](#godaddy)
 - [Google Cloud DNS](#google-cloud-dns)
 - [GratisDNS](#gratisdns)
 - [TransIP DNS](#transip-dns)
@@ -42,6 +43,12 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 - `Acmebot:DnsMadeEasy:ApiKey`
 - `Acmebot:DnsMadeEasy:SecretKey`
   - DNS Made Easy API credentials
+
+## GoDaddy
+
+- `Acmebot:GoDaddy:ApiKey`
+- `Acmebot:GoDaddy:ApiSecret`
+  - GoDaddy API credentials
 
 ## Google Cloud DNS
 
