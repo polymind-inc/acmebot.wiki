@@ -22,7 +22,7 @@ POST /api/certificate
 
 ```
 202 Accepted
-Location: /api/certificate/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Location: /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 ```
@@ -50,7 +50,7 @@ Location: /api/certificate/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ### Request
 
 ```
-GET /api/status/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+GET /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 ### Response
@@ -61,7 +61,7 @@ GET /api/status/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 ```
 202 Accepted
-Location: /api/status/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Location: /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 ```
