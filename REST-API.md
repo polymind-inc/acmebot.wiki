@@ -45,12 +45,12 @@ Location: /api/certificate/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 401 Unauthorized
 ```
 
-## Add Certificate polling
+## Async request polling
 
 ### Request
 
 ```
-GET /api/certificate/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+GET /api/status/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 ### Response
@@ -61,7 +61,7 @@ GET /api/certificate/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 ```
 202 Accepted
-Location: /api/certificate/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Location: /api/status/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
 ```
