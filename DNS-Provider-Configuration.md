@@ -11,12 +11,42 @@
 
 ## Amazon Route 53
 
+### App settings
+
 - `Acmebot:Route53:AccessKey`
   - IAM access key
 - `Acmebot:Route53:SecretKey`
   - IAM secret key
 - `Acmebot:Route53:Region`
   - Default AWS region
+
+### Add permissions to IAM
+
+Acmebot requires the following permissions for Route 53 and Hosted Zone.
+
+- `route53:ChangeResourceRecordSets`
+- `route53:ListResourceRecordSets`
+- `route53:ListHostedZones`
+
+**Example IAM Policy**
+
+```json
+{
+     "Sid": "VisualEditor1",
+     "Effect": "Allow",
+     "Action": [
+         "route53:ChangeResourceRecordSets",
+         "route53:ListResourceRecordSets"
+      ],
+     "Resource": "arn:aws:route53:::hostedzone/YOUR_ZONE_ID"
+},
+{
+      "Sid": "VisualEditor2",
+      "Effect": "Allow",
+      "Action": "route53:ListHostedZones",
+      "Resource": "*"
+  }
+```
 
 ## Azure DNS
 
