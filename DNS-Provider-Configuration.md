@@ -9,6 +9,10 @@
 - [GratisDNS](#gratisdns)
 - [TransIP DNS](#transip-dns)
 
+For DNS providers that are not supported, it is possible to implement your own API.
+
+- [Custom DNS](#custom-dns)
+
 ## Amazon Route 53
 
 ### App settings
@@ -106,6 +110,24 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 ## TransIP DNS
 
 - `Acmebot:TransIp:CustomerName`
-  - this is the customer name / username of your TransIp account
+  - The customer name / username of your TransIp account
 - `Acmebot:TransIp:PrivateKeyName`
-  - this is the name of the private key in the Azure Key Vault
+  - The name of the private key in the Azure Key Vault
+
+---
+
+## Custom DNS
+
+- `Acmebot:CustomDns:Endpoint`
+  - Custom DNS API endpoint uri
+- `Acmebot:CustomDns:PropagationSeconds`
+  -  Time to wait for DNS changes to propagate. Default is `180`
+
+### Required endpoint spec
+
+- List Zones
+  - `GET zones`
+- Upsert record
+  - `PUT zones/{zone.Id}/records/{recordName}`
+- Delete record
+  - `DELETE zones/{zone.Id}/records/{recordName}`
