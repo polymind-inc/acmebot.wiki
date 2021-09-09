@@ -120,6 +120,8 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 
 - `Acmebot:CustomDns:Endpoint`
   - Custom DNS API endpoint uri
+- `Acmebot:CustomDns:ApiKey`
+  - Custom DNS API endpoint auth key
 - `Acmebot:CustomDns:PropagationSeconds`
   -  Time to wait for DNS changes to propagate. Default is `180`
 
