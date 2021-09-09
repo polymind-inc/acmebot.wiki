@@ -129,7 +129,27 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 
 - List Zones
   - `GET zones`
+  - Response body
+
+  ```json
+  [{
+    "id": "example_com",
+    "name": "example.com",
+    "nameServers": ["x.x.x.x", "y.y.y.y"]
+  }]
+  ```
+
 - Upsert record
-  - `PUT zones/{zone.Id}/records/{recordName}`
+  - `PUT zones/{zoneId}/records/{recordName}`
+  - Request body
+
+  ```json
+  {
+    "type": "TXT",
+    "ttl": 60,
+    "values": ["xxxxxx", "yyyyyy"]
+  }
+  ```
+
 - Delete record
-  - `DELETE zones/{zone.Id}/records/{recordName}`
+  - `DELETE zones/{zoneId}/records/{recordName}`
