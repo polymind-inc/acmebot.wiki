@@ -11,7 +11,7 @@
 
 For DNS providers that are not supported, it is possible to implement your own API.
 
-- [Custom DNS](#custom-dns)
+- [Custom DNS (Preview)](#custom-dns-preview)
 
 ## Amazon Route 53
 
@@ -116,7 +116,7 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 
 ---
 
-## Custom DNS
+## Custom DNS (Preview)
 
 - `Acmebot:CustomDns:Endpoint`
   - Custom DNS API endpoint uri
