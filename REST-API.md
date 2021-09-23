@@ -1,5 +1,3 @@
-# REST API
-
 If you only want to use the API externally, disable App Service Authentication and use the Azure Functions Host Key to execute the API.
 
 ## Add Certificate
