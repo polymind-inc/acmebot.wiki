@@ -1,0 +1,2 @@
+- [The fastest way to use Let's Encrypt in Azure - DEV Community 👩‍💻👨‍💻](https://dev.to/shibayan/the-fastest-way-to-use-let-s-encrypt-in-azure-58pk)
+- [Let's Encrypt Certificates in Azure with ACMEBot - samcogan.com](https://samcogan.com/lets-encrypt-certificates-in-azure-with-acmebotot/)
