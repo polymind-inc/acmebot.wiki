@@ -12,4 +12,4 @@
 
 ## Community
 
-- [Blog posts](https://github.com/shibayan/keyvault-acmebot/wiki/Blog-posts)
+- [Blog posts and screencasts](https://github.com/shibayan/keyvault-acmebot/wiki/Blog-posts-and-screencasts)
