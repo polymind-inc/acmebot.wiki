@@ -4,6 +4,7 @@
 - [Azure DNS](#azure-dns)
 - [Cloudflare](#cloudflare)
 - [DNS Made Easy](#dns-made-easy)
+- [Gandi LiveDNS](#gandi-livedns)
 - [GoDaddy](#godaddy)
 - [Google Cloud DNS](#google-cloud-dns)
 - [GratisDNS](#gratisdns)
@@ -81,6 +82,11 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 - `Acmebot:DnsMadeEasy:ApiKey`
 - `Acmebot:DnsMadeEasy:SecretKey`
   - DNS Made Easy API credentials
+
+## Gandi LiveDNS
+
+- `Acmebot:Gandi:ApiKey`
+  - Gandi LiveDNS API key
 
 ## GoDaddy
 
