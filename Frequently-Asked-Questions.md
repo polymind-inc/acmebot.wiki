@@ -1,6 +1,6 @@
 ## How much does Azure cost?
 
-The cost per month of Azure resources required to use Acmebot is approximately as follows.
+The cost per month of Azure resources required to use Acmebot is approximately as follows. In addition, there is a separate fee for Key Vault certificates.
 
 - Azure Functions = **<$0.01**
 - Storage Account = **$0.1~$0.2**
