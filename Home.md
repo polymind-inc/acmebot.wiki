@@ -1,3 +1,7 @@
+## Basic
+
+- [Getting Started](https://github.com/shibayan/keyvault-acmebot/wiki/Getting-Started)
+
 ## Configuration
 
 - [App Role based authorization](https://github.com/shibayan/keyvault-acmebot/wiki/App-Role-based-authorization)
