@@ -14,6 +14,8 @@ Update the following configuration settings of the Function App:
 - `Acmebot:Webhook`
   - Webhook destination URL (optional, Slack and Microsoft Teams are recommended)
   - Message will be sent when the process succeeds or fails
+- `Acmebot:PreferredChain`
+  - Set the CA name of the certificate chain you wish to use (optional)
 
 There are also additional settings that will be automatically created by Key Vault Acmebot:
 
