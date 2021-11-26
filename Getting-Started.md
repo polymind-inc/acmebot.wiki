@@ -63,3 +63,11 @@ Finally, you can save your previous settings to enable App Service authenticatio
 Open the access policy of the Key Vault and add the `Certificate management` access policy for the deployed application.
 
 ![image](https://user-images.githubusercontent.com/1356444/46597665-19f7e780-cb1c-11e8-9cb3-82e706d5dfd6.png)
+
+## 6. Access to Dashboard
+
+Access `https://YOUR-FUNCTIONS.azurewebsites.net/dashboard` with a browser, you will see a list of certificates managed by Acmebot. From this dashboard, you can easily issue new certificates and renew and revoke existing ones.
+
+![dashboard](https://user-images.githubusercontent.com/1356444/140616620-5e961f22-fdb6-4414-9556-5d4a003cd223.png)
+
+The dashboard feature is currently in preview. If you have any bugs or feature suggestions, please let us know in issue [#341](https://github.com/shibayan/keyvault-acmebot/issues/341).
