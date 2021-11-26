@@ -1,3 +1,9 @@
+## Automatic renew an existing certificate
+
+All existing ACME certificates are automatically renewed 30 days before their expiration. The default check timing is 00:00 UTC.
+
+If you need to change the time zone, use [WEBSITE_TIME_ZONE](https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-timer?tabs=csharp#ncrontab-time-zones) to set the time zone.
+
 ## How much does Azure cost?
 
 The cost per month of Azure resources required to use Acmebot is approximately as follows. In addition, there is a separate fee for Key Vault certificates.
