@@ -1,4 +1,4 @@
-## Basic
+## Introduction
 
 - [Getting Started](https://github.com/shibayan/keyvault-acmebot/wiki/Getting-Started)
 
