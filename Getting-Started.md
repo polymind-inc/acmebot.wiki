@@ -22,6 +22,8 @@ Update the following configuration settings of the Function App:
   - Message will be sent when the process succeeds or fails
 - `Acmebot:PreferredChain`
   - Set the CA name of the certificate chain you wish to use (optional)
+- `Acmebot:MitigateChainOrder`
+  - Set Acmebot:MitigateChainOrder to true, you can avoid incorrect order in the Application Gateway.
 
 There are also additional settings that will be automatically created by Key Vault Acmebot:
 
