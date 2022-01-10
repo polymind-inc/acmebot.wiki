@@ -50,6 +50,44 @@ Location: /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 401 Unauthorized
 ```
 
+## Renew Certificate
+
+### Request
+
+```
+POST /api/certificate/{certificate-name}/renew
+```
+
+### Response
+
+```
+202 Accepted
+Location: /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+```
+401 Unauthorized
+```
+
+## Revoke Certificate
+
+### Request
+
+```
+POST /api/certificate/{certificate-name}/revoke
+```
+
+### Response
+
+```
+202 Accepted
+Location: /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+```
+401 Unauthorized
+```
+
 ## Async request polling
 
 ### Request
