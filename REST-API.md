@@ -1,5 +1,12 @@
 If you only want to use the API externally, disable App Service Authentication and use the Azure Functions Host Key to execute the API.
 
+## Common Headers
+
+- `X-Functions-Key`
+  - Functions Host Key
+- `Content-Type`
+  - `application/json`
+
 ## Add Certificate
 
 ### Request
