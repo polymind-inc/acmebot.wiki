@@ -23,7 +23,9 @@ Update the following configuration settings of the Function App:
 - `Acmebot:PreferredChain`
   - Set the CA name of the certificate chain you wish to use (optional)
 - `Acmebot:MitigateChainOrder`
-  - Set Acmebot:MitigateChainOrder to true, you can avoid incorrect order in the Application Gateway.
+  - Set Acmebot:MitigateChainOrder to true, you can avoid incorrect order in the Application Gateway
+- `Acmebot:RenewBeforeExpiry`
+  - Set the number of days to renew a certificate before it expires (default 30)
 
 There are also additional settings that will be automatically created by Key Vault Acmebot:
 
