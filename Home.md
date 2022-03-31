@@ -2,7 +2,7 @@
 
 You will need the following:
 
-- Azure Subscription (required to deploy this solution)
+- Azure Subscription (required to deploy this application)
 - Azure Key Vault (existing one or new Key Vault can be created at deployment time)
 - DNS provider (required to host your public DNS zone)
 - Email address (required to register with ACME)
