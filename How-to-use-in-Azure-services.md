@@ -1,3 +1,10 @@
+- [App Service (Web Apps / Functions / Containers)](#app-service-web-apps--functions--containers)
+- [Application Gateway v2](#application-gateway-v2)
+- [Azure CDN / Front Door](#azure-cdn--front-door)
+- [API Management](#api-management)
+- [Virtual Machines](#virtual-machines)
+- [Other services](#other-services)
+
 ## App Service (Web Apps / Functions / Containers)
 
 You can import the Key Vault certificate to the App Service by opening the `TLS/SSL Settings` from Azure Portal and selecting the `Import Key Vault Certificate` button from the `Private Key Certificate (.pfx)`.
@@ -20,6 +27,12 @@ Azure CDN / Front Door will now automatically deploy the latest version of the c
 ## API Management
 
 - [Configure custom domain name for Azure API Management instance - Azure API Management | Microsoft Docs](https://docs.microsoft.com/en-us/azure/api-management/configure-custom-domain)
+
+## Virtual Machines
+
+- [Azure Key Vault VM Extension for Windows - Azure Virtual Machines | Microsoft Docs](https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/key-vault-windows)
+- [Azure Key Vault VM Extension for Linux - Azure Virtual Machines | Microsoft Docs](https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/key-vault-linux)
+- [Tutorial: Secure a web server with TLS/SSL certificates - Azure Virtual Machines | Microsoft Docs](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/tutorial-secure-web-server)
 
 ## Other services
 
