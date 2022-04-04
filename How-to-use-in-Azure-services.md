@@ -13,6 +13,8 @@ You can import the Key Vault certificate to the App Service by opening the `TLS/
 
 After importing, the App Service will automatically check for certificate updates.
 
+- [Import a certificate from Key Vault - Add and manage TLS/SSL certificates - Azure App Service | Microsoft Docs](https://docs.microsoft.com/en-us/azure/app-service/configure-ssl-certificate?tabs=apex%2Cportal#import-a-certificate-from-key-vault)
+
 ## Application Gateway v2
 
 - [TLS termination with Azure Key Vault certificates | Microsoft Docs](https://docs.microsoft.com/en-us/azure/application-gateway/key-vault-certs)
