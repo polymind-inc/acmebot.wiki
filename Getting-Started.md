@@ -11,6 +11,10 @@
 
 Learn more at https://registry.terraform.io/modules/shibayan/keyvault-acmebot/azurerm/latest
 
+### Use Bicep Module
+
+Learn more at https://github.com/shibayan/keyvault-acmebot/issues/427
+
 ## 2. Add application settings
 
 Update the following configuration settings of the Function App:
