@@ -141,14 +141,15 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 
   ```json
   [{
-    "id": "example_com",
-    "name": "example.com",
-    "nameServers": ["x.x.x.x", "y.y.y.y"]
+    "id": "example_com", // Required
+    "name": "example.com", // Required
+    "nameServers": ["x.x.x.x", "y.y.y.y"] // Optional
   }]
   ```
 
 - Upsert record
   - `PUT zones/{zoneId}/records/{recordName}`
+    - Example `zones/example_com/records/_acme-challenge.example.com`
   - Request body
 
   ```json
