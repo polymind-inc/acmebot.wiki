@@ -162,3 +162,7 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 
 - Delete record
   - `DELETE zones/{zoneId}/records/{recordName}`
+
+### Related project(s)
+
+- https://github.com/Yavari/Acmebot.Provider.Loopia Thanks @Yavari
