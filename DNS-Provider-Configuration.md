@@ -7,7 +7,6 @@
 - [Gandi LiveDNS](#gandi-livedns)
 - [GoDaddy](#godaddy)
 - [Google Cloud DNS](#google-cloud-dns)
-- [GratisDNS](#gratisdns)
 - [TransIP DNS](#transip-dns)
 
 For DNS providers that are not supported, it is possible to implement your own API.
@@ -106,12 +105,6 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 2. Generate and download a json keyfile.
 3. Take keyfile contents and encode them in base64
 4. Create a new application setting named `Acmebot:Google:KeyFile64` and paste the base64 encoded string into it.
-
-## GratisDNS
-
-- `Acmebot:GratisDns:Username`
-- `Acmebot:GratisDns:Password`
-  - GratisDNS admin credentials
 
 ## TransIP DNS
 
