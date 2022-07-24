@@ -78,16 +78,22 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 
 ## DNS Made Easy
 
+### App settings
+
 - `Acmebot:DnsMadeEasy:ApiKey`
 - `Acmebot:DnsMadeEasy:SecretKey`
   - DNS Made Easy API credentials
 
 ## Gandi LiveDNS
 
+### App settings
+
 - `Acmebot:Gandi:ApiKey`
   - Gandi LiveDNS API key
 
 ## GoDaddy
+
+### App settings
 
 - `Acmebot:GoDaddy:ApiKey`
 - `Acmebot:GoDaddy:ApiSecret`
@@ -108,6 +114,8 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 
 ## TransIP DNS
 
+### App settings
+
 - `Acmebot:TransIp:CustomerName`
   - The customer name / username of your TransIp account
 - `Acmebot:TransIp:PrivateKeyName`
@@ -116,6 +124,8 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 ---
 
 ## Custom DNS (Preview)
+
+### App settings
 
 - `Acmebot:CustomDns:Endpoint`
   - Custom DNS API endpoint uri
