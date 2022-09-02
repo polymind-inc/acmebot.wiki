@@ -54,6 +54,7 @@ https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration
 - GoDaddy
 - Google Cloud DNS
 - TransIP DNS
+- Custom DNS Provider
 
 ## 4. Enable App Service Authentication
 
