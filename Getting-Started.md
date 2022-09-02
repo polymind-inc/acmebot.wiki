@@ -53,7 +53,6 @@ https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration
 - Gandi LiveDNS
 - GoDaddy
 - Google Cloud DNS
-- GratisDNS
 - TransIP DNS
 
 ## 4. Enable App Service Authentication
