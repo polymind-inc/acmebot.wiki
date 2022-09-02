@@ -11,7 +11,7 @@
 
 For DNS providers that are not supported, it is possible to implement your own API.
 
-- [Custom DNS (Preview)](#custom-dns-preview)
+- [Custom DNS](#custom-dns-preview)
 
 ## Amazon Route 53
 
@@ -123,7 +123,7 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 
 ---
 
-## Custom DNS (Preview)
+## Custom DNS
 
 ### App settings
 
@@ -168,4 +168,7 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 
 ### Related project(s)
 
-- https://github.com/Yavari/Acmebot.Provider.Loopia Thanks @Yavari
+- Official sample provider
+  - https://github.com/shibayan/keyvault-acmebot/tree/master/samples/CustomDns
+- Loopia provider
+  - https://github.com/Yavari/Acmebot.Provider.Loopia Thanks @Yavari
