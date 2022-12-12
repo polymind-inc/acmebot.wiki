@@ -7,7 +7,7 @@
 - [How to add a free SSL certificate to Azure App Service (Auto Renewable) | by Nikesh Pandya | Nov, 2021 | Medium | Medium](https://nikeshpandya.medium.com/how-to-add-a-free-ssl-certificate-to-azure-app-service-auto-renewable-f6b1dc243323)
 - [Azure Application GatewayのSSL証明書にLet's Encryptを使う](https://zenn.dev/yotan/articles/abfd178caae809)
 - [Part 3 – Automating SSL Certificate Creation and Renewal Using ACMEbot – Rudy's Blog](https://rudycorradetti.com/2022/07/18/part-3-automating-ssl-certificate-creation-and-renewal-using-acmebot/)
-- [独自ドメインと無料証明書を取得してAzureの検証環境準備を捗らせる## ## ](https://zenn.dev/yotan/articles/3c1f5e3457b5ac)
+- [独自ドメインと無料証明書を取得してAzureの検証環境準備を捗らせる](https://zenn.dev/yotan/articles/3c1f5e3457b5ac)
 
 ### Screencasts
 
