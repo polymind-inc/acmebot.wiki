@@ -2,6 +2,7 @@
 
 - [Amazon Route 53](#amazon-route-53)
 - [Azure DNS](#azure-dns)
+- [Azure Private DNS](#azure-private-dns)
 - [Cloudflare](#cloudflare)
 - [DNS Made Easy](#dns-made-easy)
 - [Gandi LiveDNS](#gandi-livedns)
@@ -64,6 +65,17 @@ Acmebot requires the following permissions for Route 53 and Hosted Zone.
 Open the `Access Control (IAM)` of the target DNS zone or resource group containing the DNS zone, and assign the role of `DNS Zone Contributor` to the deployed application.
 
 ![temp](https://user-images.githubusercontent.com/1356444/64354572-a9628f00-d03a-11e9-93c9-0c12992ca9bf.png)
+
+## Azure Private DNS (Experimental)
+
+### App settings
+
+- `Acmebot:AzurePrivateDns:SubscriptionId`
+  - Subscription ID include Azure Private DNS
+
+### Add access control (IAM) to Azure Private DNS
+
+Open the `Access Control (IAM)` of the target DNS zone or resource group containing the DNS zone, and assign the role of `Private DNS Zone Contributor` to the deployed application.
 
 ## Cloudflare
 
