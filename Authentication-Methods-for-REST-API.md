@@ -4,12 +4,31 @@
 
 ## Azure AD Authentication
 
-1. Expose an API
-  - Configuted env in https://github.com/shibayan/terraform-azurerm-keyvault-acmebot
-2. Create a Service Principal
-3. Add Key Vault Acmebot permissions to Service Principal
+### 1. Exposing APIs in Acmebot AD Applications
 
-### Sample code
+Add a new API scope for the Azure AD Application that was automatically generated when the App Service Authentication configuration was added.
+
+- https://learn.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-expose-web-apis#add-a-scope
+
+Pre-configured sample: https://github.com/shibayan/terraform-azurerm-keyvault-acmebot/blob/master/example
+
+### 2. Create a Service Principal
+
+Create a new service principal for the client application to obtain an access token.
+
+- https://learn.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal
+
+### 3. Add Key Vault Acmebot permissions to Service Principal
+
+Add the permissions for the API added in step 1 to the service principal.
+
+- https://learn.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-access-web-apis
+
+### 4. Acquire an Access Token
+
+
+
+- https://learn.microsoft.com/en-us/azure/active-directory/develop/msal-net-initializing-client-applications
 
 ```csharp
 using System.Net.Http.Headers;
