@@ -1,6 +1,22 @@
 ## Function Key (without Easy Auth)
 
+### 1. Get functions host key
+
+Obtain the Functions host key from Azure Portal and call the API.
+
 - `X-Functions-Key`: Functions Host Key
+
+```csharp
+var httpClient = new HttpClient();
+
+httpClient.DefaultRequestHeaders.TryAddWithoutValidation("X-Functions-Key", "<functions host key>");
+
+var response = await httpClient.GetStringAsync("https://***.azurewebsites.net/api/certificates");
+
+Console.WriteLine(response);
+```
+
+- https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-http-webhook-trigger?tabs=python-v2%2Cin-process%2Cfunctionsv2&pivots=programming-language-csharp#authorization-scopes-function-level
 
 ## Azure AD Authentication
 
@@ -26,7 +42,7 @@ Add the permissions for the API added in step 1 to the service principal.
 
 ### 4. Acquire an Access Token
 
-
+Use MSAL to obtain the necessary access token and call the API.
 
 - https://learn.microsoft.com/en-us/azure/active-directory/develop/msal-net-initializing-client-applications
 
