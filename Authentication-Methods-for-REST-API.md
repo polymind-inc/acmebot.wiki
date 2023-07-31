@@ -34,13 +34,7 @@ Create a new service principal for the client application to obtain an access to
 
 - https://learn.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal
 
-### 3. Add Key Vault Acmebot permissions to Service Principal
-
-Add the permissions for the API added in step 1 to the service principal.
-
-- https://learn.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-access-web-apis
-
-### 4. Acquire an Access Token
+### 3. Acquire an Access Token
 
 Use MSAL to obtain the necessary access token and call the API.
 
