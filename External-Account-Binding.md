@@ -1,4 +1,9 @@
-## Options
+## Verified CA
+
+- [ZeroSSL](https://zerossl.com/documentation/acme/)
+- [Google Trust Service](https://cloud.google.com/certificate-manager/docs/public-ca-tutorial)
+
+## App settings
 
 - `Acmebot:ExternalAccountBinding:KeyId`
   - Key identifier for the external account
