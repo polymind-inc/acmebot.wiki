@@ -7,7 +7,7 @@ If you only want to use the API externally, disable App Service Authentication a
 - `Content-Type`
   - `application/json`
 
-## Add Certificate
+## Issue Certificate
 
 ### Request
 
