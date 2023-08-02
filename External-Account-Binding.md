@@ -1,7 +1,7 @@
 ## Verified CA
 
 - [ZeroSSL](https://zerossl.com/documentation/acme/)
-- [Google Trust Service](https://cloud.google.com/certificate-manager/docs/public-ca-tutorial)
+- [Google Trust Services](https://cloud.google.com/certificate-manager/docs/public-ca-tutorial)
 
 ## App settings
 
