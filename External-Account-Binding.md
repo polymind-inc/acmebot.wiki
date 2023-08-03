@@ -2,6 +2,7 @@
 
 - [ZeroSSL](https://zerossl.com/documentation/acme/)
 - [Google Trust Services](https://cloud.google.com/certificate-manager/docs/public-ca-tutorial)
+- [SSL.com](https://www.ssl.com/how-to/order-free-90-day-ssl-tls-certificates-with-acme/)
 
 ## App settings
 
