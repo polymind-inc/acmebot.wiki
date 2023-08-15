@@ -11,4 +11,4 @@
 - `Acmebot:ExternalAccountBinding:HmacKey`
   - HMAC key for the external account
 - `Acmebot:ExternalAccountBinding:Algorithm`
-  - MAC algorithm used to sign the JWS (default: HS256 / HS384 / HS512)
+  - MAC algorithm used to sign the JWS (supports HS256, HS384 and HS512, default: **HS256**)
