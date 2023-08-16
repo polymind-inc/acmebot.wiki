@@ -27,11 +27,13 @@ Update the following configuration settings of the Function App:
 - `Acmebot:PreferredChain`
   - Set the CA name of the certificate chain you wish to use (optional)
 - `Acmebot:MitigateChainOrder`
-  - Set to true, you can avoid incorrect order in the **Application Gateway** (default `false`)
+  - Set to true, you can avoid incorrect order in the **Application Gateway** (default: `false`)
 - `Acmebot:RenewBeforeExpiry`
-  - Set the number of days to renew a certificate before it expires (default 30)
+  - Set the number of days to renew a certificate before it expires (default: 30)
 - `Acmebot:UseSystemNameServer`
-  - Set to true, Use App Service default DNS for domain validation instead of external DNS (default `false`)
+  - Set to true, Use App Service default DNS for domain validation instead of external DNS (default: `false`)
+- `Acmebot:DefaultSigner`
+  - Specifies the default algorithm to be used in ACME requests. This option is effectively for Entrust (optional)
 
 There are also additional settings that will be automatically created by Key Vault Acmebot:
 
