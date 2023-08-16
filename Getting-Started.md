@@ -1,4 +1,3 @@
-
 ## 1. Deploy Acmebot
 
 ### Use Azure Portal (ARM Template)
@@ -15,7 +14,28 @@ Learn more at https://registry.terraform.io/modules/shibayan/keyvault-acmebot/az
 
 Learn more at https://github.com/shibayan/keyvault-acmebot/issues/427
 
-## 2. Add application settings
+## 2. Select the ACME CA you want to use
+
+Acmebot allows you to select the ACME CA that will issue the certificate in the configuration. Currently, the following CAs have been verified to work.
+
+- [Let's Encrypt](https://letsencrypt.org/)
+  - `https://acme-v02.api.letsencrypt.org/directory`
+- [Buypass Go SSL](https://www.buypass.com/ssl/resources/acme-free-ssl)
+  - `https://api.buypass.com/acme/directory`
+- [ZeroSSL](https://zerossl.com/features/acme/) (Requires EAB Credentials)
+  - `https://acme.zerossl.com/v2/DV90/`
+- [Google Trust Services](https://pki.goog/) (Requires EAB Credentials)
+  - `https://dv.acme-v02.api.pki.goog/directory`
+- [SSL.com](https://www.ssl.com/how-to/order-free-90-day-ssl-tls-certificates-with-acme/) (Requires EAB Credentials)
+  - For RSA: `https://acme.ssl.com/sslcom-dv-rsa`
+  - For ECDSA: `https://acme.ssl.com/sslcom-dv-ecc`
+- [Entrust](https://www.entrust.com/) (Requires EAB Credentials)
+
+Additional configuration is required when using ACME CA where EAB is required. Please refer to the following document for details.
+
+- [External Account Binding](https://github.com/shibayan/keyvault-acmebot/wiki/External-Account-Binding)
+
+## 3. Add application settings
 
 Update the following configuration settings of the Function App:
 
@@ -42,7 +62,7 @@ There are also additional settings that will be automatically created by Key Vau
 - `Acmebot:Contacts`
   - The email address (required) used in ACME account registration
 
-## 3. Add settings for your choice DNS provider
+## 4. Add settings for your choice DNS provider
 
 For instructions on how to configure each DNS provider, please refer to the following page.
 
@@ -60,7 +80,7 @@ https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration
 - TransIP DNS
 - Custom DNS Provider
 
-## 4. Enable App Service Authentication
+## 5. Enable App Service Authentication
 
 You must enable Authentication on the Function App that is deployed as part of this application.
 
@@ -78,13 +98,13 @@ https://docs.microsoft.com/en-us/azure/app-service/configure-authentication-prov
 
 Finally, you can save your previous settings to enable App Service authentication.
 
-## 5. Add to Key Vault access policies (if you use an existing Key Vault)
+## 6. Add to Key Vault access policies (if you use an existing Key Vault)
 
 Open the access policy of the Key Vault and add the `Certificate management` access policy for the deployed application.
 
 ![image](https://user-images.githubusercontent.com/1356444/46597665-19f7e780-cb1c-11e8-9cb3-82e706d5dfd6.png)
 
-## 6. Access to Dashboard
+## 7. Access to Dashboard
 
 Access `https://YOUR-FUNCTIONS.azurewebsites.net/dashboard` with a browser, you will see a list of certificates managed by Acmebot. From this dashboard, you can easily issue new certificates and renew and revoke existing ones.
 
