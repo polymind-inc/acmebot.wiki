@@ -31,9 +31,10 @@ Acmebot allows you to select the ACME CA that will issue the certificate in the 
   - For ECDSA: `https://acme.ssl.com/sslcom-dv-ecc`
 - [Entrust](https://www.entrust.com/) (Requires EAB Credentials)
 
-Additional configuration is required when using ACME CA where EAB is required. Please refer to the following document for details.
-
-- [External Account Binding](https://github.com/shibayan/keyvault-acmebot/wiki/External-Account-Binding)
+>[!NOTE]
+>Additional configuration is required when using ACME CA where EAB is required. Please refer to the following document for details.
+>
+>- [External Account Binding](https://github.com/shibayan/keyvault-acmebot/wiki/External-Account-Binding)
 
 ## 3. Add application settings
 
@@ -92,11 +93,12 @@ Make sure that the App Service Authentication setting is set to `Require authent
 
 ![App Service Authentication settings](https://user-images.githubusercontent.com/1356444/117532660-8c5a3c80-b023-11eb-8573-df2e418d5c2f.png)
 
-If you are using Sovereign Cloud, you may not be able to select Express. Enable authentication from the advanced settings with reference to the following document.
-
-https://docs.microsoft.com/en-us/azure/app-service/configure-authentication-provider-aad#-configure-with-advanced-settings
-
-Finally, you can save your previous settings to enable App Service authentication.
+>[!NOTE]
+>If you are using Sovereign Cloud, you may not be able to select Express. Enable authentication from the advanced settings with reference to the following document.
+>
+>- https://docs.microsoft.com/en-us/azure/app-service/configure-authentication-provider-aad#-configure-with-advanced-settings
+>
+>Finally, you can save your previous settings to enable App Service authentication.
 
 ## 6. Add to Key Vault access policies (if you use an existing Key Vault)
 
