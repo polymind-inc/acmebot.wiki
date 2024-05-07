@@ -21,3 +21,9 @@ To Remove a certificate from the system delete it from the Key Vault. Key Vault 
 ## Reinstalling or Updating Acmebot
 
 To Reinstall or Upgrade Key Vault Acmebot without removing your certificates, ensure that the Key Vault is not removed. Key Vault Acmebot will use the exisiting certificates and vault after upgrade or reinstall.
+
+## Adding SANs to an existing certificate
+
+Acmebot uses the Key Vault Issuance Policy as is, SANs can be added or deleted by modifying the Issuance Policy from Azure Portal.
+
+- https://learn.microsoft.com/en-us/azure/key-vault/certificates/about-certificates#certificate-policy
