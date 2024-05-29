@@ -12,7 +12,7 @@
 
 For DNS providers that are not supported, it is possible to implement your own API.
 
-- [Custom DNS](#custom-dns-preview)
+- [Custom DNS](#custom-dns)
 
 ## Amazon Route 53
 
