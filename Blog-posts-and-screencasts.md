@@ -8,6 +8,7 @@
 - [Azure Application GatewayのSSL証明書にLet's Encryptを使う](https://zenn.dev/yotan/articles/abfd178caae809)
 - [Part 3 – Automating SSL Certificate Creation and Renewal Using ACMEbot – Rudy's Blog](https://rudycorradetti.com/2022/07/18/part-3-automating-ssl-certificate-creation-and-renewal-using-acmebot/)
 - [独自ドメインと無料証明書を取得してAzureの検証環境準備を捗らせる](https://zenn.dev/yotan/articles/3c1f5e3457b5ac)
+- [Automating certificate ordering in Azure using Kubernetes and Keyvault Acmebot](https://andreasthuen.medium.com/automating-certificate-ordering-in-azure-using-kubernetes-and-keyvault-acmebot-aea972344b13)
 
 ### Screencasts
 
