@@ -15,16 +15,18 @@ After importing, the App Service will automatically check for certificate update
 
 - [Import a certificate from Key Vault - Add and manage TLS/SSL certificates - Azure App Service | Microsoft Docs](https://docs.microsoft.com/en-us/azure/app-service/configure-ssl-certificate?tabs=apex%2Cportal#import-a-certificate-from-key-vault)
 
+## Container Apps
+
+- [Import certificates from Azure Key Vault to Azure Container Apps | Microsoft Learn](https://learn.microsoft.com/en-us/azure/container-apps/key-vault-certificates-manage)
+
 ## Application Gateway v2
 
 - [TLS termination with Azure Key Vault certificates | Microsoft Docs](https://docs.microsoft.com/en-us/azure/application-gateway/key-vault-certs)
 
-## Azure CDN / Front Door (Classic) / Front Door
+## Front Door (Standard / Premium)
 
-Azure CDN / Front Door will now automatically deploy the latest version of the certificate when the Key Vault certificate is updated. Selecting `Latest` as the Key Vault certificate version will automatically update it.
+Front Door (Standard / Premium) will now automatically deploy the latest version of the certificate when the Key Vault certificate is updated. Selecting `Latest` as the Key Vault certificate version will automatically update it.
 
-- [Tutorial: Configure HTTPS on an Azure CDN custom domain | Microsoft Docs](https://docs.microsoft.com/en-us/azure/cdn/cdn-custom-ssl?tabs=option-2-enable-https-with-your-own-certificate)
-- [Tutorial - Configure HTTPS on a custom domain for Azure Front Door | Microsoft Docs](https://docs.microsoft.com/en-us/azure/frontdoor/front-door-custom-domain-https#option-2-use-your-own-certificate)
 - [Configure HTTPS for your custom domain - Azure Front Door | Microsoft Docs](https://docs.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-configure-https-custom-domain#using-your-own-certificate)
 
 ## API Management
