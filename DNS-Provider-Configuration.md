@@ -111,6 +111,10 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
 - `Acmebot:GoDaddy:ApiSecret`
   - GoDaddy API credentials
 
+### NOTICE
+
+GoDaddy is only open to users who have more than 50 domains with the necessary API access. If you are setting it correctly but still get a `fetch error`, it is likely that there is a restriction by GoDaddy.
+
 ## Google Cloud DNS
 
 ### App settings
