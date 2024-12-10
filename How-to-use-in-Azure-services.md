@@ -1,8 +1,9 @@
 - [App Service (Web Apps / Functions / Containers)](#app-service-web-apps--functions--containers)
 - [Azure Container Apps](#container-apps)
 - [Application Gateway v2](#application-gateway-v2)
-- [Azure CDN / Front Door (Classic) / Front Door](#azure-cdn--front-door-classic--front-door)
+- [Front Door (Standard / Premium)](#front-door-standard--premium)
 - [API Management](#api-management)
+- [SignalR Service](#signalr-service)
 - [Virtual Machines](#virtual-machines)
 - [Other services](#other-services)
 
@@ -16,7 +17,7 @@ After importing, the App Service will automatically check for certificate update
 
 - [Import a certificate from Key Vault - Add and manage TLS/SSL certificates - Azure App Service | Microsoft Docs](https://docs.microsoft.com/en-us/azure/app-service/configure-ssl-certificate?tabs=apex%2Cportal#import-a-certificate-from-key-vault)
 
-## Azure Container Apps
+## Container Apps
 
 - [Import certificates from Azure Key Vault to Azure Container Apps | Microsoft Learn](https://learn.microsoft.com/en-us/azure/container-apps/key-vault-certificates-manage)
 
@@ -33,6 +34,10 @@ Front Door (Standard / Premium) will now automatically deploy the latest version
 ## API Management
 
 - [Configure custom domain name for Azure API Management instance - Azure API Management | Microsoft Docs](https://docs.microsoft.com/en-us/azure/api-management/configure-custom-domain)
+
+## SignalR Service
+
+- [Configure a custom domain for Azure SignalR Service - Azure SignalR Service | Microsoft Learn](https://learn.microsoft.com/en-us/azure/azure-signalr/howto-custom-domain)
 
 ## Virtual Machines
 
