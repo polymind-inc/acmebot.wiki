@@ -1,5 +1,7 @@
 ## Supported DNS Providers
 
+Key Vault Acmebot supports the following DNS providers.
+
 - [Amazon Route 53](#amazon-route-53)
 - [Azure DNS](#azure-dns)
 - [Azure Private DNS](#azure-private-dns)
@@ -9,6 +11,11 @@
 - [GoDaddy](#godaddy)
 - [Google Cloud DNS](#google-cloud-dns)
 - [TransIP DNS](#transip-dns)
+
+> [!TIP]
+> If you need to avoid setting secrets directly in Azure Functions App Settings, please use the Key Vault Reference.
+> 
+> [Use Key Vault references - Azure App Service | Microsoft Learn](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references?tabs=azure-cli)
 
 For DNS providers that are not supported, it is possible to implement your own API.
 
