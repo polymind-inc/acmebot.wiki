@@ -55,6 +55,8 @@ Update the following configuration settings of the Function App:
   - Set to true, Use App Service default DNS for domain validation instead of external DNS (default: `false`)
 - `Acmebot:DefaultSigner`
   - Specifies the default algorithm to be used in ACME requests. This option is effectively for Entrust (optional)
+- `Acmebot:ManagedIdentityClientId`
+  - Specify the client ID explicitly when using User-assigned managed identity (optional)
 
 There are also additional settings that will be automatically created by Key Vault Acmebot:
 
