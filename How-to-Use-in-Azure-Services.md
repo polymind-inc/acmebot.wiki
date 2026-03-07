@@ -1,5 +1,11 @@
+# How to Use in Azure Services
+
+Certificates issued by Acmebot are stored in Azure Key Vault, which makes them easy to consume from other Azure services. This page links to the Microsoft guidance for common integration targets.
+
+## Supported integration scenarios
+
 - [App Service (Web Apps / Functions / Containers)](#app-service-web-apps--functions--containers)
-- [Azure Container Apps](#container-apps)
+- [Azure Container Apps](#azure-container-apps)
 - [Application Gateway v2](#application-gateway-v2)
 - [Front Door (Standard / Premium)](#front-door-standard--premium)
 - [API Management](#api-management)
@@ -9,37 +15,47 @@
 
 ## App Service (Web Apps / Functions / Containers)
 
-You can import the Key Vault certificate to the App Service by opening the `TLS/SSL Settings` from Azure Portal and selecting the `Import Key Vault Certificate` button from the `Private Key Certificate (.pfx)`.
+Import the Key Vault certificate from `TLS/SSL Settings` by choosing `Import Key Vault Certificate` under `Private Key Certificate (.pfx)`.
 
-![Private key certificate](https://user-images.githubusercontent.com/1356444/64438173-974c2380-d102-11e9-88c0-5ed34a5ce42a.png)
+After import, App Service checks for newer certificate versions automatically.
 
-After importing, the App Service will automatically check for certificate updates.
+![Import Key Vault certificate into App Service](https://user-images.githubusercontent.com/1356444/64438173-974c2380-d102-11e9-88c0-5ed34a5ce42a.png)
 
 - [Import a certificate from Key Vault - Add and manage TLS/SSL certificates - Azure App Service | Microsoft Docs](https://docs.microsoft.com/en-us/azure/app-service/configure-ssl-certificate?tabs=apex%2Cportal#import-a-certificate-from-key-vault)
 
-## Container Apps
+## Azure Container Apps
+
+Use Key Vault certificate integration to import and rotate certificates for your Container Apps environment.
 
 - [Import certificates from Azure Key Vault to Azure Container Apps | Microsoft Learn](https://learn.microsoft.com/en-us/azure/container-apps/key-vault-certificates-manage)
 
 ## Application Gateway v2
 
+Application Gateway v2 can reference certificates stored in Key Vault for TLS termination.
+
 - [TLS termination with Azure Key Vault certificates | Microsoft Docs](https://docs.microsoft.com/en-us/azure/application-gateway/key-vault-certs)
 
 ## Front Door (Standard / Premium)
 
-Front Door (Standard / Premium) will now automatically deploy the latest version of the certificate when the Key Vault certificate is updated. Selecting `Latest` as the Key Vault certificate version will automatically update it.
+When Front Door is configured to use the `Latest` version of a Key Vault certificate, it can roll forward automatically as newer versions are published.
 
 - [Configure HTTPS for your custom domain - Azure Front Door | Microsoft Docs](https://docs.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-configure-https-custom-domain#using-your-own-certificate)
 
 ## API Management
 
+Use Key Vault-backed certificates for custom domains in Azure API Management.
+
 - [Configure custom domain name for Azure API Management instance - Azure API Management | Microsoft Docs](https://docs.microsoft.com/en-us/azure/api-management/configure-custom-domain)
 
 ## SignalR Service
 
+Use the certificate in Key Vault to configure a custom domain for Azure SignalR Service.
+
 - [Configure a custom domain for Azure SignalR Service - Azure SignalR Service | Microsoft Learn](https://learn.microsoft.com/en-us/azure/azure-signalr/howto-custom-domain)
 
 ## Virtual Machines
+
+For VM workloads, retrieve the certificate with the Key Vault VM extension or install it through your own provisioning workflow.
 
 - [Azure Key Vault VM Extension for Windows - Azure Virtual Machines | Microsoft Docs](https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/key-vault-windows)
 - [Azure Key Vault VM Extension for Linux - Azure Virtual Machines | Microsoft Docs](https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/key-vault-linux)
@@ -47,6 +63,6 @@ Front Door (Standard / Premium) will now automatically deploy the latest version
 
 ## Other services
 
-The issued certificate can be downloaded from Key Vault and used elsewhere, either in Azure or outside Azure.
+You can also export certificates from Key Vault and use them in services outside the built-in Azure integrations.
 
 - [Export certificates from Azure Key Vault | Microsoft Docs](https://docs.microsoft.com/en-us/azure/key-vault/certificates/how-to-export-certificate)

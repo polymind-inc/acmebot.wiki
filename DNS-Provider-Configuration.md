@@ -1,6 +1,8 @@
-## Supported DNS Providers
+# DNS Provider Configuration
 
-Key Vault Acmebot supports the following DNS providers.
+Acmebot uses the ACME DNS-01 challenge. Configure one supported DNS provider so Acmebot can create and delete `_acme-challenge` TXT records in your zone.
+
+## Supported DNS providers
 
 - [Amazon Route 53](#amazon-route-53)
 - [Azure DNS](#azure-dns)
@@ -11,15 +13,12 @@ Key Vault Acmebot supports the following DNS providers.
 - [GoDaddy](#godaddy)
 - [Google Cloud DNS](#google-cloud-dns)
 - [TransIP DNS](#transip-dns)
+- [Custom DNS](#custom-dns)
 
 > [!TIP]
-> If you need to avoid setting secrets directly in Azure Functions App Settings, please use the Key Vault Reference.
-> 
+> If you want to avoid storing secrets directly in Function App settings, use Key Vault references where possible.
+>
 > [Use Key Vault references - Azure App Service | Microsoft Learn](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references?tabs=azure-cli)
-
-For DNS providers that are not supported, it is possible to implement your own API.
-
-- [Custom DNS](#custom-dns)
 
 ## Amazon Route 53
 
@@ -32,32 +31,37 @@ For DNS providers that are not supported, it is possible to implement your own A
 - `Acmebot:Route53:Region`
   - Default AWS region
 
-### Add permissions to IAM
+### Required IAM permissions
 
-Acmebot requires the following permissions for Route 53 and Hosted Zone.
+Acmebot requires the following Route 53 permissions:
 
 - `route53:ChangeResourceRecordSets`
 - `route53:ListResourceRecordSets`
 - `route53:ListHostedZones`
 
-**Example IAM Policy**
+Example IAM policy:
 
 ```json
 {
-     "Sid": "VisualEditor1",
-     "Effect": "Allow",
-     "Action": [
-         "route53:ChangeResourceRecordSets",
-         "route53:ListResourceRecordSets"
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowZoneRecordChanges",
+      "Effect": "Allow",
+      "Action": [
+        "route53:ChangeResourceRecordSets",
+        "route53:ListResourceRecordSets"
       ],
-     "Resource": "arn:aws:route53:::hostedzone/YOUR_ZONE_ID"
-},
-{
-      "Sid": "VisualEditor2",
+      "Resource": "arn:aws:route53:::hostedzone/YOUR_ZONE_ID"
+    },
+    {
+      "Sid": "AllowHostedZoneListing",
       "Effect": "Allow",
       "Action": "route53:ListHostedZones",
       "Resource": "*"
-  }
+    }
+  ]
+}
 ```
 
 ## Azure DNS
@@ -65,35 +69,38 @@ Acmebot requires the following permissions for Route 53 and Hosted Zone.
 ### App settings
 
 - `Acmebot:AzureDns:SubscriptionId`
-  - Subscription ID include Azure DNS
+  - Azure subscription ID that contains the DNS zone
 
-### Add access control (IAM) to Azure DNS
+### Required Azure role assignment
 
-Open the `Access Control (IAM)` of the target DNS zone or resource group containing the DNS zone, and assign the role of `DNS Zone Contributor` to the deployed application.
+Assign the `DNS Zone Contributor` role to the deployed application on the target DNS zone or on the containing resource group.
 
-![temp](https://user-images.githubusercontent.com/1356444/64354572-a9628f00-d03a-11e9-93c9-0c12992ca9bf.png)
+![Azure DNS IAM](https://user-images.githubusercontent.com/1356444/64354572-a9628f00-d03a-11e9-93c9-0c12992ca9bf.png)
 
-## Azure Private DNS (Experimental)
+## Azure Private DNS
+
+> [!NOTE]
+> Azure Private DNS support is experimental.
 
 ### App settings
 
 - `Acmebot:AzurePrivateDns:SubscriptionId`
-  - Subscription ID include Azure Private DNS
+  - Azure subscription ID that contains the private DNS zone
 
-### Add access control (IAM) to Azure Private DNS
+### Required Azure role assignment
 
-Open the `Access Control (IAM)` of the target DNS zone or resource group containing the DNS zone, and assign the role of `Private DNS Zone Contributor` to the deployed application.
+Assign the `Private DNS Zone Contributor` role to the deployed application on the target private DNS zone or on the containing resource group.
 
 ## Cloudflare
 
 ### App settings
 
 - `Acmebot:Cloudflare:ApiToken`
-  - API Token (requires `Zone:Read` and `DNS:Edit` permissions)
+  - API token with `Zone:Read` and `DNS:Edit` permissions
 
-### Example API Token configuration
+### Example token configuration
 
-![image](https://user-images.githubusercontent.com/1356444/88080699-5c3bcd00-cbba-11ea-85ee-c882444b557d.png)
+![Cloudflare API token example](https://user-images.githubusercontent.com/1356444/88080699-5c3bcd00-cbba-11ea-85ee-c882444b557d.png)
 
 ## DNS Made Easy
 
@@ -119,78 +126,92 @@ Open the `Access Control (IAM)` of the target DNS zone or resource group contain
   - GoDaddy API credentials
 
 > [!CAUTION]
-> GoDaddy is only open to users who have more than 50 domains with the necessary API access. If you are setting it correctly but still get a `fetch error`, it is likely that there is a restriction by GoDaddy.
+> GoDaddy API access is generally limited to accounts with more than 50 domains. If configuration looks correct but you still receive a `fetch error`, the account may not have the necessary API entitlement.
 
 ## Google Cloud DNS
 
 ### App settings
 
 - `Acmebot:GoogleDns:KeyFile64`
+  - Base64-encoded Google Cloud service account key JSON
 
-### Generate key file
+### Generate the key file
 
-1. Create a service account for your project with DNS readwrite access. (https://www.googleapis.com/auth/ndev.clouddns.readwrite)
-2. Generate and download a json keyfile.
-3. Take keyfile contents and encode them in base64
-4. Create a new application setting named `Acmebot:Google:KeyFile64` and paste the base64 encoded string into it.
+1. Create a service account with Cloud DNS read/write access.
+2. Generate and download a JSON key file.
+3. Base64-encode the file contents.
+4. Store the encoded value in the `Acmebot:GoogleDns:KeyFile64` application setting.
+
+Required OAuth scope:
+
+- `https://www.googleapis.com/auth/ndev.clouddns.readwrite`
 
 ## TransIP DNS
 
 ### App settings
 
 - `Acmebot:TransIp:CustomerName`
-  - The customer name / username of your TransIp account
+  - TransIP account name
 - `Acmebot:TransIp:PrivateKeyName`
-  - The name of the private key in the Azure Key Vault
+  - Name of the private key stored in Azure Key Vault
 
 ---
 
 ## Custom DNS
 
+Use this option when your DNS provider is not supported natively.
+
 ### App settings
 
 - `Acmebot:CustomDns:Endpoint`
-  - Custom DNS API endpoint uri
+  - Base URL of your custom DNS API
 - `Acmebot:CustomDns:ApiKey`
-  - Custom DNS API endpoint auth key
+  - API key for the custom DNS API
 - `Acmebot:CustomDns:ApiKeyHeaderName`
-  - Custom DNS API endpoint auth HTTP header name. Default is `X-Api-Key`
+  - Header name used for API key authentication. Default: `X-Api-Key`
 - `Acmebot:CustomDns:PropagationSeconds`
-  -  Time to wait for DNS changes to propagate. Default is `180`
+  - Delay to wait for DNS propagation. Default: `180`
 
-### Required endpoint spec
+### Required API contract
 
-- List Zones
-  - `GET zones`
-  - Response body
+#### List zones
 
-  ```json
-  [{
-    "id": "example_com", // Required
-    "name": "example.com", // Required
-    "nameServers": ["x.x.x.x", "y.y.y.y"] // Optional
-  }]
-  ```
+- `GET zones`
 
-- Upsert record
-  - `PUT zones/{zoneId}/records/{recordName}`
-    - Example `zones/example_com/records/_acme-challenge.example.com`
-  - Request body
+Response body:
 
-  ```json
+```json
+[
   {
-    "type": "TXT",
-    "ttl": 60,
-    "values": ["xxxxxx", "yyyyyy"]
+    "id": "example_com",
+    "name": "example.com",
+    "nameServers": ["x.x.x.x", "y.y.y.y"]
   }
-  ```
+]
+```
 
-- Delete record
-  - `DELETE zones/{zoneId}/records/{recordName}`
+#### Upsert a TXT record
 
-### Related project(s)
+- `PUT zones/{zoneId}/records/{recordName}`
+- Example: `zones/example_com/records/_acme-challenge.example.com`
+
+Request body:
+
+```json
+{
+  "type": "TXT",
+  "ttl": 60,
+  "values": ["xxxxxx", "yyyyyy"]
+}
+```
+
+#### Delete a TXT record
+
+- `DELETE zones/{zoneId}/records/{recordName}`
+
+### Related projects
 
 - Official sample provider
   - https://github.com/shibayan/keyvault-acmebot/tree/master/samples/CustomDns
 - Loopia provider
-  - https://github.com/Yavari/Acmebot.Provider.Loopia Thanks @Yavari
+  - https://github.com/Yavari/Acmebot.Provider.Loopia

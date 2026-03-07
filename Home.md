@@ -1,29 +1,53 @@
-## Requirements
+# Acmebot Documentation
 
-You will need the following:
+Acmebot automates the issuance, renewal, and revocation of ACME certificates with Azure Key Vault. It is designed for Azure-hosted workloads that need reliable certificate lifecycle management without manual renewal work.
 
-- Azure Subscription (required to deploy this application)
-- Azure Key Vault (existing one or new Key Vault can be created at deployment time)
-- DNS provider (required to host your public DNS zone)
-- Email address (required to register with ACME CA)
+## What you need
 
-## Installation
+Prepare the following before you start:
+
+- An Azure subscription
+- An Azure Key Vault
+  - You can use an existing vault, or create one during deployment
+- A DNS provider for the public zone you want to validate
+- An email address for ACME account registration
+
+## Start here
+
+If you are deploying Acmebot for the first time, use these pages in order:
+
+1. [Getting Started](https://github.com/shibayan/keyvault-acmebot/wiki/Getting-Started)
+2. [DNS Provider Configuration](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration)
+3. [External Account Binding](https://github.com/shibayan/keyvault-acmebot/wiki/External-Account-Binding) if your ACME CA requires it
+4. [App Role-Based Authorization](https://github.com/shibayan/keyvault-acmebot/wiki/App-Role-Based-Authorization) if you want role-based access control for issuance and revocation
+
+## Documentation map
+
+### Deployment and setup
 
 - [Getting Started](https://github.com/shibayan/keyvault-acmebot/wiki/Getting-Started)
-
-## Configuration
-
-- [App Role based authorization](https://github.com/shibayan/keyvault-acmebot/wiki/App-Role-based-authorization)
 - [DNS Provider Configuration](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration)
 - [External Account Binding](https://github.com/shibayan/keyvault-acmebot/wiki/External-Account-Binding)
 
-## Usage
+### Security and authorization
+
+- [App Role-Based Authorization](https://github.com/shibayan/keyvault-acmebot/wiki/App-Role-Based-Authorization)
+- [Authentication Methods for REST API](https://github.com/shibayan/keyvault-acmebot/wiki/Authentication-Methods-for-REST-API)
+
+### Operations and integration
 
 - [Frequently Asked Questions](https://github.com/shibayan/keyvault-acmebot/wiki/Frequently-Asked-Questions)
-- [How to use in Azure services](https://github.com/shibayan/keyvault-acmebot/wiki/How-to-use-in-Azure-services)
+- [How to Use in Azure Services](https://github.com/shibayan/keyvault-acmebot/wiki/How-to-Use-in-Azure-Services)
 - [REST API](https://github.com/shibayan/keyvault-acmebot/wiki/REST-API)
-  - [Authentication Methods for REST API](https://github.com/shibayan/keyvault-acmebot/wiki/Authentication-Methods-for-REST-API)
 
-## Community
+### Community resources
 
-- [Blog posts and screencasts](https://github.com/shibayan/keyvault-acmebot/wiki/Blog-posts-and-screencasts)
+- [Blog Posts and Screencasts](https://github.com/shibayan/keyvault-acmebot/wiki/Blog-Posts-and-Screencasts)
+
+## Typical workflow
+
+1. Deploy Acmebot to Azure.
+2. Configure the DNS provider used for DNS-01 validation.
+3. Enable authentication and optional role-based authorization.
+4. Issue certificates from the dashboard or API.
+5. Let Acmebot renew certificates automatically and consume them from Azure services.

@@ -1,29 +1,33 @@
-## Automatic renew an existing certificate
+# Frequently Asked Questions
 
-All existing ACME certificates are automatically renewed 30 days before their expiration. The default check timing is 00:00 UTC.
+## How does automatic renewal work?
 
-If you need to change the time zone, use [WEBSITE_TIME_ZONE](https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-timer?tabs=csharp#ncrontab-time-zones) to set the time zone.
+Acmebot automatically renews existing ACME certificates 30 days before expiration by default. The renewal check runs at `00:00 UTC`.
 
-## How much does Azure cost?
+If you need the timer to run in a different time zone, configure `WEBSITE_TIME_ZONE` on the Function App:
 
-The cost per month of Azure resources required to use Acmebot is approximately as follows. In addition, there is a separate fee for Key Vault certificates.
+- [Azure Functions timer trigger time zones](https://docs.microsoft.com/en-us/azure/azure-functions/functions-bindings-timer?tabs=csharp#ncrontab-time-zones)
 
-- Azure Functions = **<$0.01**
-- Storage Account = **$0.1~$0.2**
-- Application Insights = **$0.01~$0.02**
+## How much does Acmebot cost to run in Azure?
 
-If you have a very large number of certificates to manage, or if you use the management screen frequently, the amount charged will vary.
+Typical monthly platform costs are approximately:
 
-## Remove a Certificate
+- Azure Functions: **<$0.01**
+- Storage Account: **$0.10-$0.20**
+- Application Insights: **$0.01-$0.02**
 
-To Remove a certificate from the system delete it from the Key Vault. Key Vault Acmebot will no longer renew the certificate.
+Certificate charges from Azure Key Vault are billed separately. Actual cost depends on certificate volume, renewal activity, and how often the dashboard or API is used.
 
-## Reinstalling or Updating Acmebot
+## How do I remove a certificate?
 
-To Reinstall or Upgrade Key Vault Acmebot without removing your certificates, ensure that the Key Vault is not removed. Key Vault Acmebot will use the exisiting certificates and vault after upgrade or reinstall.
+Delete the certificate from Azure Key Vault. Once the certificate is removed, Acmebot stops renewing it.
 
-## Adding SANs to an existing certificate
+## How do I reinstall or upgrade Acmebot without losing certificates?
 
-Acmebot uses the Key Vault Issuance Policy as is, SANs can be added or deleted by modifying the Issuance Policy from Azure Portal.
+Keep the Key Vault and its certificates in place during reinstall or upgrade. Acmebot will continue using the existing vault and certificates after deployment.
 
-- https://learn.microsoft.com/en-us/azure/key-vault/certificates/about-certificates#certificate-policy
+## How do I add or remove SANs from an existing certificate?
+
+Acmebot uses the Key Vault certificate policy as configured. To change SAN entries, update the certificate policy in Azure Key Vault.
+
+- [About Azure Key Vault certificate policies](https://learn.microsoft.com/en-us/azure/key-vault/certificates/about-certificates#certificate-policy)

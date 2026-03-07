@@ -1,77 +1,82 @@
+# Getting Started
+
+This guide walks through the initial Acmebot deployment and the minimum configuration required to start issuing certificates.
+
 ## 1. Deploy Acmebot
 
-### Use Azure Portal (ARM Template)
+Choose one of the supported deployment methods.
+
+### Azure Portal (ARM template)
 
 | Azure (Public) | Azure China | Azure Government |
 | :---: | :---: | :---: |
 | <a href="https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fshibayan%2Fkeyvault-acmebot%2Fmaster%2Fazuredeploy.json" target="_blank"><img src="https://aka.ms/deploytoazurebutton" /></a> | <a href="https://portal.azure.cn/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fshibayan%2Fkeyvault-acmebot%2Fmaster%2Fazuredeploy.json" target="_blank"><img src="https://aka.ms/deploytoazurebutton" /></a> | <a href="https://portal.azure.us/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fshibayan%2Fkeyvault-acmebot%2Fmaster%2Fazuredeploy.json" target="_blank"><img src="https://aka.ms/deploytoazurebutton" /></a> |
 
-### Use Terraform Module
+### Terraform module
 
-Learn more at https://registry.terraform.io/modules/shibayan/keyvault-acmebot/azurerm/latest
+Use the published Terraform module:
 
-### Use Bicep Module
+https://registry.terraform.io/modules/shibayan/keyvault-acmebot/azurerm/latest
 
-Learn more at https://github.com/shibayan/keyvault-acmebot/issues/427
+### Bicep module
 
-## 2. Select the ACME CA you want to use
+Track the current Bicep module status here:
 
-Acmebot allows you to select the ACME CA that will issue the certificate in the configuration. Currently, the following CAs have been verified to work.
+https://github.com/shibayan/keyvault-acmebot/issues/427
+
+## 2. Select the ACME CA
+
+Acmebot can work with multiple ACME certificate authorities. Configure the CA endpoint you want to use.
 
 - [Let's Encrypt](https://letsencrypt.org/)
   - `https://acme-v02.api.letsencrypt.org/directory`
 - [Buypass Go SSL](https://www.buypass.com/ssl/resources/acme-free-ssl)
   - `https://api.buypass.com/acme/directory`
-- [ZeroSSL](https://zerossl.com/features/acme/) (Requires EAB Credentials)
+- [ZeroSSL](https://zerossl.com/features/acme/)
   - `https://acme.zerossl.com/v2/DV90/`
-- [Google Trust Services](https://pki.goog/) (Requires EAB Credentials)
+  - Requires EAB credentials
+- [Google Trust Services](https://pki.goog/)
   - `https://dv.acme-v02.api.pki.goog/directory`
-- [SSL.com](https://www.ssl.com/how-to/order-free-90-day-ssl-tls-certificates-with-acme/) (Requires EAB Credentials)
-  - For RSA: `https://acme.ssl.com/sslcom-dv-rsa`
-  - For ECDSA: `https://acme.ssl.com/sslcom-dv-ecc`
-- [Entrust](https://www.entrust.com/) (Requires EAB Credentials)
+  - Requires EAB credentials
+- [SSL.com](https://www.ssl.com/how-to/order-free-90-day-ssl-tls-certificates-with-acme/)
+  - RSA: `https://acme.ssl.com/sslcom-dv-rsa`
+  - ECDSA: `https://acme.ssl.com/sslcom-dv-ecc`
+  - Requires EAB credentials
+- [Entrust](https://www.entrust.com/)
+  - Requires EAB credentials
 
->[!NOTE]
->Additional configuration is required when using ACME CA where EAB is required. Please refer to the following document for details.
+> [!NOTE]
+> If your selected CA requires EAB, configure it before registering the ACME account.
 >
->- [External Account Binding](https://github.com/shibayan/keyvault-acmebot/wiki/External-Account-Binding)
+> - [External Account Binding](https://github.com/shibayan/keyvault-acmebot/wiki/External-Account-Binding)
 
-## 3. Add application settings
+## 3. Configure application settings
 
-Update the following configuration settings of the Function App:
+Update the Function App settings after deployment.
 
-- `Acmebot:VaultBaseUrl`
-  - DNS name of the Azure Key Vault (if you are using an existing Key Vault)
-- `Acmebot:Webhook`
-  - Webhook destination URL (optional, Slack and Microsoft Teams are recommended)
-  - Message will be sent when the process succeeds or fails
-- `Acmebot:PreferredChain`
-  - Set the CA name of the certificate chain you wish to use (optional)
-- `Acmebot:MitigateChainOrder`
-  - Set to true, you can avoid incorrect order in the **Application Gateway** (default: `false`)
-- `Acmebot:RenewBeforeExpiry`
-  - Set the number of days to renew a certificate before it expires (default: 30)
-- `Acmebot:UseSystemNameServer`
-  - Set to true, Use App Service default DNS for domain validation instead of external DNS (default: `false`)
-- `Acmebot:DefaultSigner`
-  - Specifies the default algorithm to be used in ACME requests. This option is effectively for Entrust (optional)
-- `Acmebot:ManagedIdentityClientId`
-  - Specify the client ID explicitly when using User-assigned managed identity (optional)
+| Setting | Required | Description |
+| --- | --- | --- |
+| `Acmebot:VaultBaseUrl` | When using an existing Key Vault | Base URL of the Key Vault to store and manage certificates |
+| `Acmebot:Webhook` | No | Webhook destination for success and failure notifications |
+| `Acmebot:PreferredChain` | No | Preferred certificate chain, when the CA offers multiple chains |
+| `Acmebot:MitigateChainOrder` | No | Set to `true` to work around incorrect chain order behavior in Application Gateway |
+| `Acmebot:RenewBeforeExpiry` | No | Number of days before expiry when renewal starts. Default: `30` |
+| `Acmebot:UseSystemNameServer` | No | Set to `true` to use the App Service resolver instead of an external DNS resolver |
+| `Acmebot:DefaultSigner` | No | Default ACME signing algorithm. Primarily useful for Entrust |
+| `Acmebot:ManagedIdentityClientId` | No | Client ID for a user-assigned managed identity |
 
-There are also additional settings that will be automatically created by Key Vault Acmebot:
+Acmebot also creates and maintains the following settings automatically:
 
 - `Acmebot:Endpoint`
-  - The ACME endpoint used to issue certificates
+  - ACME directory endpoint used for issuance
 - `Acmebot:Contacts`
-  - The email address (required) used in ACME account registration
+  - Contact email address used during ACME account registration
 
-## 4. Add settings for your choice DNS provider
+## 4. Configure your DNS provider
 
-For instructions on how to configure each DNS provider, please refer to the following page.
+Acmebot uses DNS-01 validation, so you must configure one supported DNS provider.
 
-https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration
-
-### Supported DNS providers
+Supported providers:
 
 - Amazon Route 53
 - Azure DNS
@@ -81,37 +86,54 @@ https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration
 - GoDaddy
 - Google Cloud DNS
 - TransIP DNS
-- Custom DNS Provider
+- Custom DNS provider
+
+See the provider-specific settings here:
+
+https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration
 
 ## 5. Enable App Service Authentication
 
-You must enable Authentication on the Function App that is deployed as part of this application.
+Enable authentication on the deployed Function App before using the dashboard or protected API endpoints.
 
-In the Azure Portal, open the Function blade then select the `Authentication` menu and enable App Service authentication. Click on the `Add identity provider` button to display the screen for adding a new identity provider. If you select `Microsoft` as your Identity provider, the required settings will be automatically filled in for you. The default settings are fine.
+1. Open the Function App in Azure Portal.
+2. Open the `Authentication` menu.
+3. Add `Microsoft` as the identity provider.
+4. Keep the default generated settings unless your environment requires a custom configuration.
+5. Set the application to `Require authentication`.
 
 ![Add an Identity provider](https://user-images.githubusercontent.com/1356444/117532648-79e00300-b023-11eb-8cf1-92a11ffb115a.png)
 
-Make sure that the App Service Authentication setting is set to `Require authentication`. The permissions can basically be left at the default settings.
-
 ![App Service Authentication settings](https://user-images.githubusercontent.com/1356444/117532660-8c5a3c80-b023-11eb-8573-df2e418d5c2f.png)
 
->[!NOTE]
->If you are using Sovereign Cloud, you may not be able to select Express. Enable authentication from the advanced settings with reference to the following document.
+> [!NOTE]
+> In sovereign clouds, the `Express` experience may not be available. Use the advanced setup instead:
 >
->- https://docs.microsoft.com/en-us/azure/app-service/configure-authentication-provider-aad#-configure-with-advanced-settings
->
->Finally, you can save your previous settings to enable App Service authentication.
+> - https://docs.microsoft.com/en-us/azure/app-service/configure-authentication-provider-aad#-configure-with-advanced-settings
 
-## 6. Add to Key Vault access policies (if you use an existing Key Vault)
+## 6. Grant access to an existing Key Vault
 
-Open the access policy of the Key Vault and add the `Certificate management` access policy for the deployed application.
+If you are using an existing Key Vault, grant the deployed application the `Certificate management` access policy.
 
-![image](https://user-images.githubusercontent.com/1356444/46597665-19f7e780-cb1c-11e8-9cb3-82e706d5dfd6.png)
+![Key Vault access policy](https://user-images.githubusercontent.com/1356444/46597665-19f7e780-cb1c-11e8-9cb3-82e706d5dfd6.png)
 
-## 7. Access to Dashboard
+## 7. Open the dashboard
 
-Access `https://YOUR-FUNCTIONS.azurewebsites.net/dashboard` with a browser, you will see a list of certificates managed by Acmebot. From this dashboard, you can easily issue new certificates and renew and revoke existing ones.
+Browse to `https://YOUR-FUNCTIONS.azurewebsites.net/dashboard` to view and manage certificates.
 
-![dashboard](https://user-images.githubusercontent.com/1356444/140616620-5e961f22-fdb6-4414-9556-5d4a003cd223.png)
+From the dashboard you can:
 
-The dashboard feature is currently in preview. If you have any bugs or feature suggestions, please let us know in issue [#341](https://github.com/shibayan/keyvault-acmebot/issues/341).
+- Issue a new certificate
+- Renew an existing certificate
+- Revoke a certificate
+- Review certificates currently managed by Acmebot
+
+![Dashboard](https://user-images.githubusercontent.com/1356444/140616620-5e961f22-fdb6-4414-9556-5d4a003cd223.png)
+
+The dashboard feature is currently in preview. Feedback is welcome in issue [#341](https://github.com/shibayan/keyvault-acmebot/issues/341).
+
+## Next steps
+
+- [DNS Provider Configuration](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration)
+- [App Role-Based Authorization](https://github.com/shibayan/keyvault-acmebot/wiki/App-Role-Based-Authorization)
+- [How to Use in Azure Services](https://github.com/shibayan/keyvault-acmebot/wiki/How-to-Use-in-Azure-Services)

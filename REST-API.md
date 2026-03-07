@@ -1,13 +1,25 @@
-If you only want to use the API externally, disable App Service Authentication and use the Azure Functions Host Key to execute the API.
+# REST API
 
-## Common Headers
+Acmebot exposes an HTTP API for certificate issuance, renewal, revocation, and operation tracking. Certificate operations are asynchronous and return a status URL in the `Location` header.
 
-- `X-Functions-Key`
-  - Functions Host Key
-- `Content-Type`
-  - `application/json`
+## Authentication
 
-## Issue Certificate
+You can call the API in one of the following ways:
+
+- Disable App Service Authentication and use a Functions host key
+- Keep App Service Authentication enabled and use a bearer token
+
+For authentication examples, see:
+
+- [Authentication Methods for REST API](https://github.com/shibayan/keyvault-acmebot/wiki/Authentication-Methods-for-REST-API)
+
+## Common headers
+
+- `Content-Type: application/json`
+- `X-Functions-Key: <functions host key>` when using host key authentication
+- `Authorization: Bearer <access token>` when using Microsoft Entra ID authentication
+
+## Issue a certificate
 
 ### Request
 
@@ -15,7 +27,7 @@ If you only want to use the API externally, disable App Service Authentication a
 POST /api/certificate
 ```
 
-#### Payload
+### Payload
 
 ```json
 {
@@ -23,7 +35,7 @@ POST /api/certificate
 }
 ```
 
-### Response
+### Responses
 
 ```
 202 Accepted
@@ -50,7 +62,7 @@ Location: /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 401 Unauthorized
 ```
 
-## Renew Certificate
+## Renew a certificate
 
 ### Request
 
@@ -58,7 +70,7 @@ Location: /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 POST /api/certificate/{certificate-name}/renew
 ```
 
-### Response
+### Responses
 
 ```
 202 Accepted
@@ -69,7 +81,7 @@ Location: /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 401 Unauthorized
 ```
 
-## Revoke Certificate
+## Revoke a certificate
 
 ### Request
 
@@ -77,7 +89,7 @@ Location: /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 POST /api/certificate/{certificate-name}/revoke
 ```
 
-### Response
+### Responses
 
 ```
 202 Accepted
@@ -88,7 +100,9 @@ Location: /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 401 Unauthorized
 ```
 
-## Async request polling
+## Poll an asynchronous operation
+
+Use the URL from the `Location` header to check operation status.
 
 ### Request
 
@@ -96,7 +110,7 @@ Location: /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 GET /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
-### Response
+### Responses
 
 ```
 200 OK
