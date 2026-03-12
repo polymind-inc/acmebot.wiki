@@ -66,7 +66,6 @@ Update the Function App settings after deployment.
 | `Acmebot__VaultBaseUrl` | When using an existing Key Vault | Base URL of the Key Vault to store and manage certificates |
 | `Acmebot__Webhook` | No | Webhook destination for success and failure notifications |
 | `Acmebot__PreferredChain` | No | Preferred certificate chain, when the CA offers multiple chains |
-| `Acmebot__MitigateChainOrder` | No | Set to `true` to work around incorrect chain order behavior in Application Gateway |
 | `Acmebot__RenewBeforeExpiry` | No | Number of days before expiry when renewal starts. Default: `30` |
 | `Acmebot__UseSystemNameServer` | No | Set to `true` to use the App Service resolver instead of an external DNS resolver |
 | `Acmebot__DefaultSigner` | No | Default ACME signing algorithm. Primarily useful for Entrust |
