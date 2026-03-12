@@ -2,6 +2,8 @@
 
 Certificates issued by Acmebot are stored in Azure Key Vault, which makes them easy to consume from other Azure services. This page links to the Microsoft guidance for common integration targets.
 
+Certificate update behavior differs by service. Some services track the latest Key Vault certificate version automatically, while others require an explicit import or sync step during initial setup.
+
 ## Supported integration scenarios
 
 - [App Service (Web Apps / Functions / Containers)](#app-service-web-apps--functions--containers)
@@ -21,7 +23,7 @@ After import, App Service checks for newer certificate versions automatically.
 
 ![Import Key Vault certificate into App Service](https://user-images.githubusercontent.com/1356444/64438173-974c2380-d102-11e9-88c0-5ed34a5ce42a.png)
 
-- [Import a certificate from Key Vault - Add and manage TLS/SSL certificates - Azure App Service | Microsoft Docs](https://docs.microsoft.com/en-us/azure/app-service/configure-ssl-certificate?tabs=apex%2Cportal#import-a-certificate-from-key-vault)
+- [Import a certificate from Key Vault - Add and manage TLS/SSL certificates - Azure App Service | Microsoft Learn](https://learn.microsoft.com/azure/app-service/configure-ssl-certificate#import-a-certificate-from-key-vault)
 
 ## Azure Container Apps
 
@@ -33,19 +35,19 @@ Use Key Vault certificate integration to import and rotate certificates for your
 
 Application Gateway v2 can reference certificates stored in Key Vault for TLS termination.
 
-- [TLS termination with Azure Key Vault certificates | Microsoft Docs](https://docs.microsoft.com/en-us/azure/application-gateway/key-vault-certs)
+- [TLS termination with Azure Key Vault certificates | Microsoft Learn](https://learn.microsoft.com/azure/application-gateway/key-vault-certs)
 
 ## Front Door (Standard / Premium)
 
 When Front Door is configured to use the `Latest` version of a Key Vault certificate, it can roll forward automatically as newer versions are published.
 
-- [Configure HTTPS for your custom domain - Azure Front Door | Microsoft Docs](https://docs.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-configure-https-custom-domain#using-your-own-certificate)
+- [Configure HTTPS for your custom domain - Azure Front Door | Microsoft Learn](https://learn.microsoft.com/azure/frontdoor/standard-premium/how-to-configure-https-custom-domain#use-your-own-certificate)
 
 ## API Management
 
 Use Key Vault-backed certificates for custom domains in Azure API Management.
 
-- [Configure custom domain name for Azure API Management instance - Azure API Management | Microsoft Docs](https://docs.microsoft.com/en-us/azure/api-management/configure-custom-domain)
+- [Configure custom domain name for Azure API Management instance - Azure API Management | Microsoft Learn](https://learn.microsoft.com/azure/api-management/configure-custom-domain)
 
 ## SignalR Service
 
@@ -57,12 +59,12 @@ Use the certificate in Key Vault to configure a custom domain for Azure SignalR 
 
 For VM workloads, retrieve the certificate with the Key Vault VM extension or install it through your own provisioning workflow.
 
-- [Azure Key Vault VM Extension for Windows - Azure Virtual Machines | Microsoft Docs](https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/key-vault-windows)
-- [Azure Key Vault VM Extension for Linux - Azure Virtual Machines | Microsoft Docs](https://docs.microsoft.com/en-us/azure/virtual-machines/extensions/key-vault-linux)
-- [Tutorial: Secure a web server with TLS/SSL certificates - Azure Virtual Machines | Microsoft Docs](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/tutorial-secure-web-server)
+- [Azure Key Vault VM Extension for Windows - Azure Virtual Machines | Microsoft Learn](https://learn.microsoft.com/azure/virtual-machines/extensions/key-vault-windows)
+- [Azure Key Vault VM Extension for Linux - Azure Virtual Machines | Microsoft Learn](https://learn.microsoft.com/azure/virtual-machines/extensions/key-vault-linux)
+- [Tutorial: Secure a web server with TLS/SSL certificates - Azure Virtual Machines | Microsoft Learn](https://learn.microsoft.com/azure/virtual-machines/linux/tutorial-secure-web-server)
 
 ## Other services
 
 You can also export certificates from Key Vault and use them in services outside the built-in Azure integrations.
 
-- [Export certificates from Azure Key Vault | Microsoft Docs](https://docs.microsoft.com/en-us/azure/key-vault/certificates/how-to-export-certificate)
+- [Export certificates from Azure Key Vault | Microsoft Learn](https://learn.microsoft.com/azure/key-vault/certificates/how-to-export-certificate)

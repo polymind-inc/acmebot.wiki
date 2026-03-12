@@ -1,11 +1,11 @@
 # Blog Posts and Screencasts
 
-This page collects community posts, walkthroughs, and videos about Acmebot. External content may become outdated over time, so always cross-check product behavior with the main documentation.
+This page collects community posts, walkthroughs, and videos about Acmebot. External content may reflect older portal experiences or older setting names, so cross-check current behavior with the main documentation.
 
 ## Blog posts
 
 - [The fastest way to use Let's Encrypt in Azure - DEV Community](https://dev.to/shibayan/the-fastest-way-to-use-let-s-encrypt-in-azure-58pk)
-- [Let's Encrypt Certificates in Azure with ACMEBot - samcogan.com](https://samcogan.com/lets-encrypt-certificates-in-azure-with-acmebotot/)
+- [Let's Encrypt Certificates in Azure with ACMEbot - samcogan.com](https://samcogan.com/lets-encrypt-certificates-in-azure-with-acmebotot/)
 - [Let's Encrypt SSL Certificate to Azure Functions - Microsoft Tech Community](https://techcommunity.microsoft.com/t5/apps-on-azure/let-s-encrypt-ssl-certificate-to-azure-functions/ba-p/1753164)
 - [ClearBank | Automated Certificate Renewal](https://www.clear.bank/newsroom/automated-certificate-renewal)
 - [How to add a free SSL certificate to Azure App Service (Auto Renewable) - Medium](https://nikeshpandya.medium.com/how-to-add-a-free-ssl-certificate-to-azure-app-service-auto-renewable-f6b1dc243323)

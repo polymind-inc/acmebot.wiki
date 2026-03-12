@@ -20,15 +20,21 @@ Acmebot uses the ACME DNS-01 challenge. Configure one supported DNS provider so 
 >
 > [Use Key Vault references - Azure App Service | Microsoft Learn](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references?tabs=azure-cli)
 
+## General guidance
+
+- Use `__` as the hierarchical delimiter in Function App setting names so the same keys work on Flex Consumption and other Linux-based plans.
+- Grant the narrowest DNS permissions that allow Acmebot to create and delete `_acme-challenge` TXT records.
+- If your DNS provider has slow propagation, allow additional time before validation retries.
+
 ## Amazon Route 53
 
 ### App settings
 
-- `Acmebot:Route53:AccessKey`
+- `Acmebot__Route53__AccessKey`
   - IAM access key
-- `Acmebot:Route53:SecretKey`
+- `Acmebot__Route53__SecretKey`
   - IAM secret key
-- `Acmebot:Route53:Region`
+- `Acmebot__Route53__Region`
   - Default AWS region
 
 ### Required IAM permissions
@@ -68,7 +74,7 @@ Example IAM policy:
 
 ### App settings
 
-- `Acmebot:AzureDns:SubscriptionId`
+- `Acmebot__AzureDns__SubscriptionId`
   - Azure subscription ID that contains the DNS zone
 
 ### Required Azure role assignment
@@ -84,7 +90,7 @@ Assign the `DNS Zone Contributor` role to the deployed application on the target
 
 ### App settings
 
-- `Acmebot:AzurePrivateDns:SubscriptionId`
+- `Acmebot__AzurePrivateDns__SubscriptionId`
   - Azure subscription ID that contains the private DNS zone
 
 ### Required Azure role assignment
@@ -95,7 +101,7 @@ Assign the `Private DNS Zone Contributor` role to the deployed application on th
 
 ### App settings
 
-- `Acmebot:Cloudflare:ApiToken`
+- `Acmebot__Cloudflare__ApiToken`
   - API token with `Zone:Read` and `DNS:Edit` permissions
 
 ### Example token configuration
@@ -106,23 +112,23 @@ Assign the `Private DNS Zone Contributor` role to the deployed application on th
 
 ### App settings
 
-- `Acmebot:DnsMadeEasy:ApiKey`
-- `Acmebot:DnsMadeEasy:SecretKey`
+- `Acmebot__DnsMadeEasy__ApiKey`
+- `Acmebot__DnsMadeEasy__SecretKey`
   - DNS Made Easy API credentials
 
 ## Gandi LiveDNS
 
 ### App settings
 
-- `Acmebot:Gandi:ApiKey`
+- `Acmebot__Gandi__ApiKey`
   - Gandi LiveDNS API key
 
 ## GoDaddy
 
 ### App settings
 
-- `Acmebot:GoDaddy:ApiKey`
-- `Acmebot:GoDaddy:ApiSecret`
+- `Acmebot__GoDaddy__ApiKey`
+- `Acmebot__GoDaddy__ApiSecret`
   - GoDaddy API credentials
 
 > [!CAUTION]
@@ -132,7 +138,7 @@ Assign the `Private DNS Zone Contributor` role to the deployed application on th
 
 ### App settings
 
-- `Acmebot:GoogleDns:KeyFile64`
+- `Acmebot__GoogleDns__KeyFile64`
   - Base64-encoded Google Cloud service account key JSON
 
 ### Generate the key file
@@ -140,7 +146,7 @@ Assign the `Private DNS Zone Contributor` role to the deployed application on th
 1. Create a service account with Cloud DNS read/write access.
 2. Generate and download a JSON key file.
 3. Base64-encode the file contents.
-4. Store the encoded value in the `Acmebot:GoogleDns:KeyFile64` application setting.
+4. Store the encoded value in the `Acmebot__GoogleDns__KeyFile64` application setting.
 
 Required OAuth scope:
 
@@ -150,9 +156,9 @@ Required OAuth scope:
 
 ### App settings
 
-- `Acmebot:TransIp:CustomerName`
+- `Acmebot__TransIp__CustomerName`
   - TransIP account name
-- `Acmebot:TransIp:PrivateKeyName`
+- `Acmebot__TransIp__PrivateKeyName`
   - Name of the private key stored in Azure Key Vault
 
 ---
@@ -163,16 +169,18 @@ Use this option when your DNS provider is not supported natively.
 
 ### App settings
 
-- `Acmebot:CustomDns:Endpoint`
+- `Acmebot__CustomDns__Endpoint`
   - Base URL of your custom DNS API
-- `Acmebot:CustomDns:ApiKey`
+- `Acmebot__CustomDns__ApiKey`
   - API key for the custom DNS API
-- `Acmebot:CustomDns:ApiKeyHeaderName`
+- `Acmebot__CustomDns__ApiKeyHeaderName`
   - Header name used for API key authentication. Default: `X-Api-Key`
-- `Acmebot:CustomDns:PropagationSeconds`
+- `Acmebot__CustomDns__PropagationSeconds`
   - Delay to wait for DNS propagation. Default: `180`
 
 ### Required API contract
+
+All routes below are relative to `Acmebot__CustomDns__Endpoint`.
 
 #### List zones
 
@@ -212,6 +220,11 @@ Request body:
 ### Related projects
 
 - Official sample provider
-  - https://github.com/shibayan/keyvault-acmebot/tree/master/samples/CustomDns
+  - [Custom DNS sample provider](https://github.com/shibayan/keyvault-acmebot/tree/master/samples/CustomDns)
 - Loopia provider
-  - https://github.com/Yavari/Acmebot.Provider.Loopia
+  - [Acmebot.Provider.Loopia](https://github.com/Yavari/Acmebot.Provider.Loopia)
+
+## Next steps
+
+- [Getting Started](https://github.com/shibayan/keyvault-acmebot/wiki/Getting-Started)
+- [External Account Binding](https://github.com/shibayan/keyvault-acmebot/wiki/External-Account-Binding)

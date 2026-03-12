@@ -2,6 +2,8 @@
 
 Acmebot automates the issuance, renewal, and revocation of ACME certificates with Azure Key Vault. It is designed for Azure-hosted workloads that need reliable certificate lifecycle management without manual renewal work.
 
+This wiki focuses on first deployment, DNS validation, API access, and consuming issued certificates from Azure services.
+
 ## What you need
 
 Prepare the following before you start:
@@ -37,12 +39,22 @@ If you are deploying Acmebot for the first time, use these pages in order:
 ### Operations and integration
 
 - [Frequently Asked Questions](https://github.com/shibayan/keyvault-acmebot/wiki/Frequently-Asked-Questions)
+- [Operations and Troubleshooting](https://github.com/shibayan/keyvault-acmebot/wiki/Operations-and-Troubleshooting)
 - [How to Use in Azure Services](https://github.com/shibayan/keyvault-acmebot/wiki/How-to-Use-in-Azure-Services)
 - [REST API](https://github.com/shibayan/keyvault-acmebot/wiki/REST-API)
 
 ### Community resources
 
 - [Blog Posts and Screencasts](https://github.com/shibayan/keyvault-acmebot/wiki/Blog-Posts-and-Screencasts)
+
+## Common tasks
+
+- Deploy Acmebot for the first time: [Getting Started](https://github.com/shibayan/keyvault-acmebot/wiki/Getting-Started)
+- Configure DNS-01 validation: [DNS Provider Configuration](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration)
+- Protect the dashboard and API: [Authentication Methods for REST API](https://github.com/shibayan/keyvault-acmebot/wiki/Authentication-Methods-for-REST-API) and [App Role-Based Authorization](https://github.com/shibayan/keyvault-acmebot/wiki/App-Role-Based-Authorization)
+- Integrate issued certificates with Azure services: [How to Use in Azure Services](https://github.com/shibayan/keyvault-acmebot/wiki/How-to-Use-in-Azure-Services)
+- Troubleshoot issuance, renewal, and integration failures: [Operations and Troubleshooting](https://github.com/shibayan/keyvault-acmebot/wiki/Operations-and-Troubleshooting)
+- Review common maintenance questions: [Frequently Asked Questions](https://github.com/shibayan/keyvault-acmebot/wiki/Frequently-Asked-Questions)
 
 ## Typical workflow
 

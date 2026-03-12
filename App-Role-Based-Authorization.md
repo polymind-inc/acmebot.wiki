@@ -2,11 +2,13 @@
 
 Acmebot can require Microsoft Entra app roles before allowing certificate operations. This is useful when you want to restrict who can issue, renew, or revoke certificates from the dashboard or API.
 
+App role checks apply when callers authenticate through App Service Authentication and Microsoft Entra ID.
+
 ## Enable app role enforcement
 
 Set the following application setting on the Function App:
 
-- `Acmebot:AppRoleRequired` = `true`
+- `Acmebot__AppRoleRequired` = `true`
 
 ## Create app roles in the generated application registration
 
@@ -36,3 +38,11 @@ Reference:
 ## Result
 
 After app role enforcement is enabled, callers must present a token that contains the appropriate app role before Acmebot allows the requested operation.
+
+## Verify the configuration
+
+After assigning roles, confirm that:
+
+- A user or application with `Acmebot.IssueCertificate` can issue and renew certificates.
+- A user or application with `Acmebot.RevokeCertificate` can revoke certificates.
+- A caller without the required app role is denied access.

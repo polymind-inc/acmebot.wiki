@@ -4,12 +4,14 @@ Acmebot supports two authentication models for API access. Choose the method tha
 
 ## Choose an authentication method
 
-- Use a Functions host key when App Service Authentication is disabled
-- Use Microsoft Entra ID when App Service Authentication is enabled and you want managed API access
+| Method | Use when | What you send |
+| --- | --- | --- |
+| Functions host key | App Service Authentication is disabled, or you want a simple internal integration | `X-Functions-Key` header |
+| Microsoft Entra ID | App Service Authentication is enabled and you want centrally managed API access | `Authorization: Bearer <access token>` header |
 
 ## Functions host key
 
-Use this method for private or simplified integrations when Easy Auth is not enabled.
+Use this method for private or simplified integrations when App Service Authentication is not enabled.
 
 ### 1. Get the Functions host key
 
@@ -29,7 +31,7 @@ Console.WriteLine(response);
 
 Reference:
 
-- https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-http-webhook-trigger?tabs=python-v2%2Cin-process%2Cfunctionsv2&pivots=programming-language-csharp#authorization-scopes-function-level
+- [Azure Functions HTTP trigger](https://learn.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?tabs=python-v2%2Cin-process%2Cfunctionsv2&pivots=programming-language-csharp#authorization-scopes-function-level)
 
 ## Microsoft Entra ID authentication
 
@@ -39,23 +41,23 @@ Use this method when App Service Authentication protects the API.
 
 Add a scope to the Microsoft Entra application that was created when App Service Authentication was configured.
 
-- https://learn.microsoft.com/en-us/azure/active-directory/develop/quickstart-configure-app-expose-web-apis#add-a-scope
+- [Configure an application to expose a web API](https://learn.microsoft.com/azure/active-directory/develop/quickstart-configure-app-expose-web-apis#add-a-scope)
 
 Pre-configured sample:
 
-https://github.com/shibayan/terraform-azurerm-keyvault-acmebot/blob/master/example
+[Terraform example configuration](https://github.com/shibayan/terraform-azurerm-keyvault-acmebot/blob/master/example)
 
-### 2. Create a service principal for the client application
+### 2. Create a client application or service principal
 
 Create a client application that can request tokens for the exposed API.
 
-- https://learn.microsoft.com/en-us/azure/active-directory/develop/howto-create-service-principal-portal
+- [Register a Microsoft Entra app and create a service principal](https://learn.microsoft.com/entra/identity-platform/howto-create-service-principal-portal)
 
 ### 3. Acquire an access token and call the API
 
-Use MSAL to request a token for the API scope and send it as a bearer token.
+Use MSAL to request a token for the API scope and send it as a bearer token. The requested scope usually takes the form `<application-uri>/.default`.
 
-- https://learn.microsoft.com/en-us/azure/active-directory/develop/msal-net-initializing-client-applications
+- [Initialize client applications using MSAL.NET](https://learn.microsoft.com/entra/msal/dotnet/getting-started/initializing-client-applications)
 
 ```csharp
 using System.Net.Http.Headers;
