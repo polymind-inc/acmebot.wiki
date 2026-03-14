@@ -1,4 +1,4 @@
-# Frequently Asked Questions
+# FAQ
 
 ## How does automatic renewal work?
 
@@ -37,7 +37,7 @@ Keep the Key Vault and its certificates in place during reinstall or upgrade. Ac
 
 Start by checking the operation status, then inspect the Function App monitor, log stream, or Application Insights to determine whether the failure is related to DNS, Key Vault permissions, authentication, or the consuming Azure service.
 
-- [Operations and Troubleshooting](https://github.com/shibayan/keyvault-acmebot/wiki/Operations-and-Troubleshooting)
+- [Troubleshooting](https://github.com/shibayan/keyvault-acmebot/wiki/Troubleshooting)
 
 ## How do I add or remove SANs from an existing certificate?
 

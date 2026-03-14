@@ -1,6 +1,6 @@
-# Blog Posts and Screencasts
+# Community Resources
 
-This page collects community posts, walkthroughs, and videos about Acmebot. External content may reflect older portal experiences or older setting names, so cross-check current behavior with the main documentation.
+Community posts, walkthroughs, and videos about Acmebot. External content may reflect older portal experiences or setting names — cross-check with the main documentation.
 
 ## Blog posts
 

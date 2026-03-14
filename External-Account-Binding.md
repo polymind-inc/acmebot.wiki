@@ -31,4 +31,4 @@ Use this configuration only when your chosen ACME endpoint explicitly requires E
 ## Next steps
 
 - [Getting Started](https://github.com/shibayan/keyvault-acmebot/wiki/Getting-Started)
-- [DNS Provider Configuration](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration)
+- [DNS Providers](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Providers)

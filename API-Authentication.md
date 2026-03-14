@@ -1,6 +1,6 @@
-# Authentication Methods for REST API
+# API Authentication
 
-Acmebot supports two authentication models for API access. Choose the method that matches how your Function App is exposed.
+Acmebot supports two authentication methods for API access. Choose the one that matches how your Function App is configured.
 
 ## Choose an authentication method
 

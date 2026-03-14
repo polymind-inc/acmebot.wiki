@@ -1,8 +1,8 @@
-# How to Use in Azure Services
+# Azure Service Integration
 
-Certificates issued by Acmebot are stored in Azure Key Vault, which makes them easy to consume from other Azure services. This page links to the Microsoft guidance for common integration targets.
+Certificates issued by Acmebot are stored in Azure Key Vault, making them easy to consume from other Azure services. This page links to the relevant Microsoft documentation for common integration targets.
 
-Certificate update behavior differs by service. Some services track the latest Key Vault certificate version automatically, while others require an explicit import or sync step during initial setup.
+Certificate update behavior differs by service. Some services track the latest Key Vault certificate version automatically, while others require an explicit import or sync step.
 
 ## Supported integration scenarios
 

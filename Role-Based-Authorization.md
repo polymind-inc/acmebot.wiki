@@ -1,4 +1,4 @@
-# App Role-Based Authorization
+# Role-Based Authorization
 
 Acmebot can require Microsoft Entra app roles before allowing certificate operations. This is useful when you want to restrict who can issue, renew, or revoke certificates from the dashboard or API.
 

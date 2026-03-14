@@ -1,4 +1,4 @@
-# Operations and Troubleshooting
+# Troubleshooting
 
 Use this page when certificate issuance, renewal, revocation, authentication, or Azure integration does not behave as expected.
 
@@ -56,7 +56,7 @@ What to verify:
 
 Related page:
 
-- [DNS Provider Configuration](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration)
+- [DNS Providers](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Providers)
 
 ### Key Vault access is denied
 
@@ -94,8 +94,8 @@ What to verify:
 
 References:
 
-- [Authentication Methods for REST API](https://github.com/shibayan/keyvault-acmebot/wiki/Authentication-Methods-for-REST-API)
-- [App Role-Based Authorization](https://github.com/shibayan/keyvault-acmebot/wiki/App-Role-Based-Authorization)
+- [API Authentication](https://github.com/shibayan/keyvault-acmebot/wiki/API-Authentication)
+- [Role-Based Authorization](https://github.com/shibayan/keyvault-acmebot/wiki/Role-Based-Authorization)
 - [Work with user identities in Azure App Service authentication](https://learn.microsoft.com/azure/app-service/configure-authentication-user-identities)
 
 ### Renewal does not run when expected
@@ -114,7 +114,7 @@ What to verify:
 
 References:
 
-- [Frequently Asked Questions](https://github.com/shibayan/keyvault-acmebot/wiki/Frequently-Asked-Questions)
+- [FAQ](https://github.com/shibayan/keyvault-acmebot/wiki/FAQ)
 - [Azure Functions timer trigger](https://learn.microsoft.com/azure/azure-functions/functions-bindings-timer#ncrontab-time-zones)
 
 ### Logs are missing or incomplete
@@ -150,11 +150,11 @@ If issuance succeeds but your service still does not present the new certificate
 
 Use this page for service-specific follow-up:
 
-- [How to Use in Azure Services](https://github.com/shibayan/keyvault-acmebot/wiki/How-to-Use-in-Azure-Services)
+- [Azure Service Integration](https://github.com/shibayan/keyvault-acmebot/wiki/Azure-Service-Integration)
 
 ## Related pages
 
 - [Getting Started](https://github.com/shibayan/keyvault-acmebot/wiki/Getting-Started)
-- [DNS Provider Configuration](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration)
+- [DNS Providers](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Providers)
 - [REST API](https://github.com/shibayan/keyvault-acmebot/wiki/REST-API)
-- [Frequently Asked Questions](https://github.com/shibayan/keyvault-acmebot/wiki/Frequently-Asked-Questions)
+- [FAQ](https://github.com/shibayan/keyvault-acmebot/wiki/FAQ)

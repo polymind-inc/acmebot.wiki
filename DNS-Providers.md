@@ -1,4 +1,4 @@
-# DNS Provider Configuration
+# DNS Providers
 
 Acmebot uses the ACME DNS-01 challenge. Configure one supported DNS provider so Acmebot can create and delete `_acme-challenge` TXT records in your zone.
 

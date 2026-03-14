@@ -8,7 +8,7 @@ Acmebot exposes an HTTP API for certificate issuance, renewal, revocation, and o
 - Authenticate with either a Functions host key or a Microsoft Entra ID bearer token.
 - Poll the operation URL from the `Location` header until the request completes.
 
-For authentication examples, see [Authentication Methods for REST API](https://github.com/shibayan/keyvault-acmebot/wiki/Authentication-Methods-for-REST-API).
+For authentication examples, see [API Authentication](https://github.com/shibayan/keyvault-acmebot/wiki/API-Authentication).
 
 ## Common headers
 
@@ -119,4 +119,4 @@ GET /api/state/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 - `202 Accepted`: the operation is still running. Continue polling the `Location` URL.
 - `500 Internal Server Error`: the operation failed. Review Function App logs or Application Insights for details.
 
-If an operation fails repeatedly, use [Operations and Troubleshooting](https://github.com/shibayan/keyvault-acmebot/wiki/Operations-and-Troubleshooting) to isolate whether the error is caused by DNS validation, Key Vault permissions, authentication, or the consuming Azure service.
+If an operation fails repeatedly, use [Troubleshooting](https://github.com/shibayan/keyvault-acmebot/wiki/Troubleshooting) to isolate whether the error is caused by DNS validation, Key Vault permissions, authentication, or the consuming Azure service.

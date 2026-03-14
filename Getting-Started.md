@@ -53,6 +53,7 @@ Acmebot can work with multiple ACME certificate authorities. Configure the CA en
 > If your selected CA requires EAB, configure it before registering the ACME account.
 >
 > - [External Account Binding](https://github.com/shibayan/keyvault-acmebot/wiki/External-Account-Binding)
+>
 
 ## 3. Configure application settings
 
@@ -98,7 +99,7 @@ Supported providers:
 
 See the provider-specific settings here:
 
-[DNS Provider Configuration](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration)
+[DNS Providers](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Providers)
 
 ## 5. Enable App Service Authentication
 
@@ -152,7 +153,7 @@ Before issuing the first certificate, confirm the following:
 
 ## Next steps
 
-- [DNS Provider Configuration](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Provider-Configuration)
-- [App Role-Based Authorization](https://github.com/shibayan/keyvault-acmebot/wiki/App-Role-Based-Authorization)
-- [Operations and Troubleshooting](https://github.com/shibayan/keyvault-acmebot/wiki/Operations-and-Troubleshooting)
-- [How to Use in Azure Services](https://github.com/shibayan/keyvault-acmebot/wiki/How-to-Use-in-Azure-Services)
+- [DNS Providers](https://github.com/shibayan/keyvault-acmebot/wiki/DNS-Providers)
+- [Role-Based Authorization](https://github.com/shibayan/keyvault-acmebot/wiki/Role-Based-Authorization)
+- [Troubleshooting](https://github.com/shibayan/keyvault-acmebot/wiki/Troubleshooting)
+- [Azure Service Integration](https://github.com/shibayan/keyvault-acmebot/wiki/Azure-Service-Integration)
